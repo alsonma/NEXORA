@@ -48,6 +48,7 @@ import FinanceAccounts from "./pages/finance/accounts/FinanceAccounts";
 import FinanceJournals from "./pages/finance/journals/FinanceJournals";
 import FinanceFiscalYears from "./pages/finance/fiscal-years/FinanceFiscalYears";
 import PayrollAccountMappingPage from "./pages/payroll/PayrollAccountMapping";
+import FinancePayments from "./pages/finance/payments/FinancePayments";
 
 import { PermissionProvider } from "./context/PermissionContext";
 
@@ -451,6 +452,7 @@ function App() {
             </ProtectedRoute>
           }
         >
+          <Route path="payments" element={<FinancePayments />} />
           <Route path="fiscal-years" element={<FinanceFiscalYears />} />
           <Route path="journals" element={<FinanceJournals />} />
           <Route index element={<FinanceDashboard />} />

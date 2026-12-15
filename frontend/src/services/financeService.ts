@@ -349,3 +349,151 @@ export const reverseFinanceJournal = async (
 
   return response.data.data;
 };
+
+
+// ==================== PAYMENTS ====================
+
+export type FinancePaymentDirection = "RECEIPT" | "PAYMENT";
+
+export type FinancePaymentMethod =
+  | "CASH"
+  | "BANK_TRANSFER"
+  | "CARD"
+  | "CHEQUE"
+  | "UPI"
+  | "OTHER";
+
+export type FinancePaymentStatus =
+  | "PENDING"
+  | "COMPLETED"
+  | "FAILED"
+  | "CANCELLED";
+
+export interface FinancePayment {
+  id: string;
+  paymentNumber: string;
+  direction: FinancePaymentDirection;
+  method: FinancePaymentMethod;
+  status: FinancePaymentStatus;
+  paymentDate: string;
+  amount: number | string;
+  currency: string;
+  exchangeRate: number | string;
+  accountId: string;
+  account: {
+    id: string;
+    code: string;
+    name: string;
+    accountType?: FinanceAccountType;
+    accountCategory?: FinanceAccountCategory;
+  };
+  counterpartyName: string | null;
+  reference: string | null;
+  notes: string | null;
+  journalEntryId: string | null;
+  journalEntry: {
+    id: string;
+    entryNumber: string;
+    status: FinanceJournalStatus;
+  } | null;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface FinancePaymentFilters {
+  direction?: FinancePaymentDirection;
+  method?: FinancePaymentMethod;
+  status?: FinancePaymentStatus;
+  search?: string;
+  startDate?: string;
+  endDate?: string;
+}
+
+export interface CreateFinancePaymentInput {
+  direction: FinancePaymentDirection;
+  method: FinancePaymentMethod;
+  paymentDate: string;
+  amount: number;
+  currency?: string;
+  exchangeRate?: number;
+  accountId: string;
+  counterpartyName?: string;
+  reference?: string;
+  notes?: string;
+}
+
+interface FinancePaymentsResponse {
+  success: boolean;
+  message: string;
+  data: FinancePayment[];
+}
+
+interface FinancePaymentResponse {
+  success: boolean;
+  message: string;
+  data: FinancePayment;
+}
+
+export const getFinancePayments = async (
+  filters?: FinancePaymentFilters
+): Promise<FinancePayment[]> => {
+  const response = await api.get<FinancePaymentsResponse>(
+    "/finance/payments",
+    { params: filters }
+  );
+
+  return response.data.data;
+};
+
+export const getFinancePaymentById = async (
+  paymentId: string
+): Promise<FinancePayment> => {
+  const response = await api.get<FinancePaymentResponse>(
+    `/finance/payments/${paymentId}`
+  );
+
+  return response.data.data;
+};
+
+export const createFinancePayment = async (
+  input: CreateFinancePaymentInput
+): Promise<FinancePayment> => {
+  const response = await api.post<FinancePaymentResponse>(
+    "/finance/payments",
+    input
+  );
+
+  return response.data.data;
+};
+
+export const completeFinancePayment = async (
+  paymentId: string,
+  counterpartyAccountId: string
+): Promise<FinancePayment> => {
+  const response = await api.post<FinancePaymentResponse>(
+    `/finance/payments/${paymentId}/complete`,
+    { counterpartyAccountId }
+  );
+
+  return response.data.data;
+};
+
+export const cancelFinancePayment = async (
+  paymentId: string
+): Promise<FinancePayment> => {
+  const response = await api.post<FinancePaymentResponse>(
+    `/finance/payments/${paymentId}/cancel`
+  );
+
+  return response.data.data;
+};
+
+export const failFinancePayment = async (
+  paymentId: string
+): Promise<FinancePayment> => {
+  const response = await api.post<FinancePaymentResponse>(
+    `/finance/payments/${paymentId}/fail`
+  );
+
+  return response.data.data;
+};

@@ -4,7 +4,6 @@ import {
   getPayrollAccountMapping,
   savePayrollAccountMapping,
   getPayrollFinanceAccounts,
-  type PayrollAccountMapping,
   type PayrollAccountMappingInput,
   type FinanceAccount,
 } from "../../services/payroll.service";
