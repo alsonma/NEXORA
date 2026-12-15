@@ -1,5 +1,6 @@
-
 import api from "./api";
+
+// ==================== DASHBOARD ====================
 
 export interface FinanceDashboardStats {
   totalAssets: number;
@@ -41,6 +42,8 @@ export const getFinanceDashboard = async (): Promise<FinanceDashboardData> => {
 
   return response.data.data;
 };
+
+// ==================== ACCOUNTS ====================
 
 export type FinanceAccountType =
   | "ASSET"
@@ -135,6 +138,212 @@ export const updateFinanceAccount = async (
 ): Promise<FinanceAccount> => {
   const response = await api.patch<FinanceAccountResponse>(
     `/finance/accounts/${accountId}`,
+    input
+  );
+
+  return response.data.data;
+};
+
+// ==================== JOURNAL ENTRIES ====================
+
+
+ // ==================== FISCAL YEARS ====================
+ export interface FinanceFiscalYearInput {
+  name: string;
+  startDate: string;
+  endDate: string;
+}
+
+interface FinanceFiscalYearResponse {
+  success: boolean;
+  message: string;
+  data: FinanceFiscalYear;
+}
+
+export const createFinanceFiscalYear = async (
+  input: FinanceFiscalYearInput
+): Promise<FinanceFiscalYear> => {
+  const response = await api.post<FinanceFiscalYearResponse>(
+    "/finance/fiscal-years",
+    input
+  );
+
+  return response.data.data;
+};
+
+export interface FinanceFiscalYear {
+  id: string;
+  name: string;
+  startDate: string;
+  endDate: string;
+  status: "OPEN" | "CLOSED";
+}
+
+interface FinanceFiscalYearsResponse {
+  success: boolean;
+  message: string;
+  data: FinanceFiscalYear[];
+}
+
+export const getFinanceFiscalYears = async (): Promise<FinanceFiscalYear[]> => {
+  const response = await api.get<FinanceFiscalYearsResponse>(
+    "/finance/fiscal-years"
+  );
+
+  return response.data.data;
+};
+
+
+export type FinanceJournalStatus =
+  | "DRAFT"
+  | "POSTED"
+  | "REVERSED";
+
+export interface FinanceJournalFiscalYear {
+  id: string;
+  name: string;
+  startDate?: string;
+  endDate?: string;
+  status?: "OPEN" | "CLOSED";
+}
+
+export interface FinanceJournalAccount {
+  id: string;
+  code: string;
+  name: string;
+  accountType?: FinanceAccountType;
+}
+
+export interface FinanceJournalLine {
+  id: string;
+  journalEntryId?: string;
+  accountId: string;
+  description: string | null;
+  debit: number | string;
+  credit: number | string;
+  account: FinanceJournalAccount;
+}
+
+export interface FinanceJournalEntry {
+  id: string;
+  entryNumber: string;
+  entryDate: string;
+  description: string | null;
+  reference: string | null;
+  currency: string;
+  exchangeRate: number | string;
+  baseCurrency: string;
+  status: FinanceJournalStatus;
+  fiscalYearId: string;
+  fiscalYear: FinanceJournalFiscalYear;
+  lines: FinanceJournalLine[];
+  createdByUserId: string | null;
+  postedByUserId: string | null;
+  postedAt: string | null;
+  reversedFromId: string | null;
+  reversalEntry?: {
+    id: string;
+    entryNumber: string;
+  } | null;
+  reversedFrom?: FinanceJournalEntry | null;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface FinanceJournalLineInput {
+  accountId: string;
+  description?: string | null;
+  debit: number;
+  credit: number;
+}
+
+export interface CreateFinanceJournalInput {
+  entryDate: string;
+  description?: string | null;
+  reference?: string | null;
+  currency?: string;
+  exchangeRate?: number;
+  fiscalYearId: string;
+  lines: FinanceJournalLineInput[];
+}
+
+export type UpdateFinanceJournalInput =
+  Partial<CreateFinanceJournalInput>;
+
+export interface ReverseFinanceJournalInput {
+  reversalDate: string;
+  reversalFiscalYearId: string;
+}
+
+interface FinanceJournalsResponse {
+  success: boolean;
+  message: string;
+  data: FinanceJournalEntry[];
+}
+
+interface FinanceJournalResponse {
+  success: boolean;
+  message: string;
+  data: FinanceJournalEntry;
+}
+
+export const getFinanceJournals = async (): Promise<FinanceJournalEntry[]> => {
+  const response = await api.get<FinanceJournalsResponse>(
+    "/finance/journals"
+  );
+
+  return response.data.data;
+};
+
+export const getFinanceJournalById = async (
+  journalId: string
+): Promise<FinanceJournalEntry> => {
+  const response = await api.get<FinanceJournalResponse>(
+    `/finance/journals/${journalId}`
+  );
+
+  return response.data.data;
+};
+
+export const createFinanceJournal = async (
+  input: CreateFinanceJournalInput
+): Promise<FinanceJournalEntry> => {
+  const response = await api.post<FinanceJournalResponse>(
+    "/finance/journals",
+    input
+  );
+
+  return response.data.data;
+};
+
+export const updateFinanceJournal = async (
+  journalId: string,
+  input: UpdateFinanceJournalInput
+): Promise<FinanceJournalEntry> => {
+  const response = await api.patch<FinanceJournalResponse>(
+    `/finance/journals/${journalId}`,
+    input
+  );
+
+  return response.data.data;
+};
+
+export const postFinanceJournal = async (
+  journalId: string
+): Promise<FinanceJournalEntry> => {
+  const response = await api.post<FinanceJournalResponse>(
+    `/finance/journals/${journalId}/post`
+  );
+
+  return response.data.data;
+};
+
+export const reverseFinanceJournal = async (
+  journalId: string,
+  input: ReverseFinanceJournalInput
+): Promise<FinanceJournalEntry> => {
+  const response = await api.post<FinanceJournalResponse>(
+    `/finance/journals/${journalId}/reverse`,
     input
   );
 

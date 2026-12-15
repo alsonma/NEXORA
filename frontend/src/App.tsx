@@ -45,6 +45,9 @@ import RAGDocuments from "./pages/rag/RAGDocuments";
 import FinanceLayout from "./components/finance/FinanceLayout";
 import FinanceDashboard from "./pages/finance/dashboard/FinanceDashboard";
 import FinanceAccounts from "./pages/finance/accounts/FinanceAccounts";
+import FinanceJournals from "./pages/finance/journals/FinanceJournals";
+import FinanceFiscalYears from "./pages/finance/fiscal-years/FinanceFiscalYears";
+import PayrollAccountMappingPage from "./pages/payroll/PayrollAccountMapping";
 
 import { PermissionProvider } from "./context/PermissionContext";
 
@@ -429,6 +432,15 @@ function App() {
           }
         />
 
+        <Route
+          path="/payroll/account-mapping"
+          element={
+            <ProtectedRoute>
+              <PayrollAccountMappingPage />
+            </ProtectedRoute>
+          }
+        />
+
         {/* FINANCE WORKSPACE */}
 
         <Route
@@ -439,19 +451,11 @@ function App() {
             </ProtectedRoute>
           }
         >
-          <Route index element={<FinanceDashboard />} />
-        </Route>
-
-        <Route
-          path="/finance"
-          element={
-            <ProtectedRoute>
-              <FinanceLayout />
-            </ProtectedRoute>
-          }
-        >
+          <Route path="fiscal-years" element={<FinanceFiscalYears />} />
+          <Route path="journals" element={<FinanceJournals />} />
           <Route index element={<FinanceDashboard />} />
           <Route path="accounts" element={<FinanceAccounts />} />
+          {/* Journal Entries route will be added next */}
         </Route>
 
         {/* FALLBACK */}

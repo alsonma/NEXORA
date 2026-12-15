@@ -232,6 +232,12 @@ export type FinanceAccountWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"FinanceAccount"> | Date | string
   parentAccount?: Prisma.XOR<Prisma.FinanceAccountNullableScalarRelationFilter, Prisma.FinanceAccountWhereInput> | null
   childAccounts?: Prisma.FinanceAccountListRelationFilter
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingListRelationFilter
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingListRelationFilter
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingListRelationFilter
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingListRelationFilter
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingListRelationFilter
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingListRelationFilter
   journalLines?: Prisma.FinanceJournalLineListRelationFilter
   payments?: Prisma.FinancePaymentListRelationFilter
 }
@@ -250,6 +256,12 @@ export type FinanceAccountOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   parentAccount?: Prisma.FinanceAccountOrderByWithRelationInput
   childAccounts?: Prisma.FinanceAccountOrderByRelationAggregateInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingOrderByRelationAggregateInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingOrderByRelationAggregateInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingOrderByRelationAggregateInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingOrderByRelationAggregateInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingOrderByRelationAggregateInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingOrderByRelationAggregateInput
   journalLines?: Prisma.FinanceJournalLineOrderByRelationAggregateInput
   payments?: Prisma.FinancePaymentOrderByRelationAggregateInput
 }
@@ -271,6 +283,12 @@ export type FinanceAccountWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"FinanceAccount"> | Date | string
   parentAccount?: Prisma.XOR<Prisma.FinanceAccountNullableScalarRelationFilter, Prisma.FinanceAccountWhereInput> | null
   childAccounts?: Prisma.FinanceAccountListRelationFilter
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingListRelationFilter
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingListRelationFilter
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingListRelationFilter
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingListRelationFilter
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingListRelationFilter
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingListRelationFilter
   journalLines?: Prisma.FinanceJournalLineListRelationFilter
   payments?: Prisma.FinancePaymentListRelationFilter
 }, "id" | "code">
@@ -322,6 +340,12 @@ export type FinanceAccountCreateInput = {
   updatedAt?: Date | string
   parentAccount?: Prisma.FinanceAccountCreateNestedOneWithoutChildAccountsInput
   childAccounts?: Prisma.FinanceAccountCreateNestedManyWithoutParentAccountInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutSalaryExpenseAccountInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutAllowancesExpenseAccountInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutSalaryPayableAccountInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutPfPayableAccountInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutProfessionalTaxPayableAccountInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutOtherDeductionsPayableAccountInput
   journalLines?: Prisma.FinanceJournalLineCreateNestedManyWithoutAccountInput
   payments?: Prisma.FinancePaymentCreateNestedManyWithoutAccountInput
 }
@@ -339,6 +363,12 @@ export type FinanceAccountUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   childAccounts?: Prisma.FinanceAccountUncheckedCreateNestedManyWithoutParentAccountInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutSalaryExpenseAccountInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutAllowancesExpenseAccountInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutSalaryPayableAccountInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutPfPayableAccountInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutProfessionalTaxPayableAccountInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutOtherDeductionsPayableAccountInput
   journalLines?: Prisma.FinanceJournalLineUncheckedCreateNestedManyWithoutAccountInput
   payments?: Prisma.FinancePaymentUncheckedCreateNestedManyWithoutAccountInput
 }
@@ -356,6 +386,12 @@ export type FinanceAccountUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAccount?: Prisma.FinanceAccountUpdateOneWithoutChildAccountsNestedInput
   childAccounts?: Prisma.FinanceAccountUpdateManyWithoutParentAccountNestedInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutSalaryExpenseAccountNestedInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutAllowancesExpenseAccountNestedInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutSalaryPayableAccountNestedInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutPfPayableAccountNestedInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutProfessionalTaxPayableAccountNestedInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutOtherDeductionsPayableAccountNestedInput
   journalLines?: Prisma.FinanceJournalLineUpdateManyWithoutAccountNestedInput
   payments?: Prisma.FinancePaymentUpdateManyWithoutAccountNestedInput
 }
@@ -373,6 +409,12 @@ export type FinanceAccountUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   childAccounts?: Prisma.FinanceAccountUncheckedUpdateManyWithoutParentAccountNestedInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutSalaryExpenseAccountNestedInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutAllowancesExpenseAccountNestedInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutSalaryPayableAccountNestedInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutPfPayableAccountNestedInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutProfessionalTaxPayableAccountNestedInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutOtherDeductionsPayableAccountNestedInput
   journalLines?: Prisma.FinanceJournalLineUncheckedUpdateManyWithoutAccountNestedInput
   payments?: Prisma.FinancePaymentUncheckedUpdateManyWithoutAccountNestedInput
 }
@@ -578,6 +620,90 @@ export type FinanceAccountUpdateOneRequiredWithoutPaymentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.FinanceAccountUpdateToOneWithWhereWithoutPaymentsInput, Prisma.FinanceAccountUpdateWithoutPaymentsInput>, Prisma.FinanceAccountUncheckedUpdateWithoutPaymentsInput>
 }
 
+export type FinanceAccountCreateNestedOneWithoutPayrollSalaryExpenseMappingsInput = {
+  create?: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollSalaryExpenseMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollSalaryExpenseMappingsInput>
+  connectOrCreate?: Prisma.FinanceAccountCreateOrConnectWithoutPayrollSalaryExpenseMappingsInput
+  connect?: Prisma.FinanceAccountWhereUniqueInput
+}
+
+export type FinanceAccountCreateNestedOneWithoutPayrollAllowancesExpenseMappingsInput = {
+  create?: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollAllowancesExpenseMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollAllowancesExpenseMappingsInput>
+  connectOrCreate?: Prisma.FinanceAccountCreateOrConnectWithoutPayrollAllowancesExpenseMappingsInput
+  connect?: Prisma.FinanceAccountWhereUniqueInput
+}
+
+export type FinanceAccountCreateNestedOneWithoutPayrollSalaryPayableMappingsInput = {
+  create?: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollSalaryPayableMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollSalaryPayableMappingsInput>
+  connectOrCreate?: Prisma.FinanceAccountCreateOrConnectWithoutPayrollSalaryPayableMappingsInput
+  connect?: Prisma.FinanceAccountWhereUniqueInput
+}
+
+export type FinanceAccountCreateNestedOneWithoutPayrollPFPayableMappingsInput = {
+  create?: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollPFPayableMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollPFPayableMappingsInput>
+  connectOrCreate?: Prisma.FinanceAccountCreateOrConnectWithoutPayrollPFPayableMappingsInput
+  connect?: Prisma.FinanceAccountWhereUniqueInput
+}
+
+export type FinanceAccountCreateNestedOneWithoutPayrollProfessionalTaxPayableMappingsInput = {
+  create?: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollProfessionalTaxPayableMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollProfessionalTaxPayableMappingsInput>
+  connectOrCreate?: Prisma.FinanceAccountCreateOrConnectWithoutPayrollProfessionalTaxPayableMappingsInput
+  connect?: Prisma.FinanceAccountWhereUniqueInput
+}
+
+export type FinanceAccountCreateNestedOneWithoutPayrollOtherDeductionsPayableMappingsInput = {
+  create?: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollOtherDeductionsPayableMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollOtherDeductionsPayableMappingsInput>
+  connectOrCreate?: Prisma.FinanceAccountCreateOrConnectWithoutPayrollOtherDeductionsPayableMappingsInput
+  connect?: Prisma.FinanceAccountWhereUniqueInput
+}
+
+export type FinanceAccountUpdateOneRequiredWithoutPayrollSalaryExpenseMappingsNestedInput = {
+  create?: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollSalaryExpenseMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollSalaryExpenseMappingsInput>
+  connectOrCreate?: Prisma.FinanceAccountCreateOrConnectWithoutPayrollSalaryExpenseMappingsInput
+  upsert?: Prisma.FinanceAccountUpsertWithoutPayrollSalaryExpenseMappingsInput
+  connect?: Prisma.FinanceAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FinanceAccountUpdateToOneWithWhereWithoutPayrollSalaryExpenseMappingsInput, Prisma.FinanceAccountUpdateWithoutPayrollSalaryExpenseMappingsInput>, Prisma.FinanceAccountUncheckedUpdateWithoutPayrollSalaryExpenseMappingsInput>
+}
+
+export type FinanceAccountUpdateOneRequiredWithoutPayrollAllowancesExpenseMappingsNestedInput = {
+  create?: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollAllowancesExpenseMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollAllowancesExpenseMappingsInput>
+  connectOrCreate?: Prisma.FinanceAccountCreateOrConnectWithoutPayrollAllowancesExpenseMappingsInput
+  upsert?: Prisma.FinanceAccountUpsertWithoutPayrollAllowancesExpenseMappingsInput
+  connect?: Prisma.FinanceAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FinanceAccountUpdateToOneWithWhereWithoutPayrollAllowancesExpenseMappingsInput, Prisma.FinanceAccountUpdateWithoutPayrollAllowancesExpenseMappingsInput>, Prisma.FinanceAccountUncheckedUpdateWithoutPayrollAllowancesExpenseMappingsInput>
+}
+
+export type FinanceAccountUpdateOneRequiredWithoutPayrollSalaryPayableMappingsNestedInput = {
+  create?: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollSalaryPayableMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollSalaryPayableMappingsInput>
+  connectOrCreate?: Prisma.FinanceAccountCreateOrConnectWithoutPayrollSalaryPayableMappingsInput
+  upsert?: Prisma.FinanceAccountUpsertWithoutPayrollSalaryPayableMappingsInput
+  connect?: Prisma.FinanceAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FinanceAccountUpdateToOneWithWhereWithoutPayrollSalaryPayableMappingsInput, Prisma.FinanceAccountUpdateWithoutPayrollSalaryPayableMappingsInput>, Prisma.FinanceAccountUncheckedUpdateWithoutPayrollSalaryPayableMappingsInput>
+}
+
+export type FinanceAccountUpdateOneRequiredWithoutPayrollPFPayableMappingsNestedInput = {
+  create?: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollPFPayableMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollPFPayableMappingsInput>
+  connectOrCreate?: Prisma.FinanceAccountCreateOrConnectWithoutPayrollPFPayableMappingsInput
+  upsert?: Prisma.FinanceAccountUpsertWithoutPayrollPFPayableMappingsInput
+  connect?: Prisma.FinanceAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FinanceAccountUpdateToOneWithWhereWithoutPayrollPFPayableMappingsInput, Prisma.FinanceAccountUpdateWithoutPayrollPFPayableMappingsInput>, Prisma.FinanceAccountUncheckedUpdateWithoutPayrollPFPayableMappingsInput>
+}
+
+export type FinanceAccountUpdateOneRequiredWithoutPayrollProfessionalTaxPayableMappingsNestedInput = {
+  create?: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollProfessionalTaxPayableMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollProfessionalTaxPayableMappingsInput>
+  connectOrCreate?: Prisma.FinanceAccountCreateOrConnectWithoutPayrollProfessionalTaxPayableMappingsInput
+  upsert?: Prisma.FinanceAccountUpsertWithoutPayrollProfessionalTaxPayableMappingsInput
+  connect?: Prisma.FinanceAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FinanceAccountUpdateToOneWithWhereWithoutPayrollProfessionalTaxPayableMappingsInput, Prisma.FinanceAccountUpdateWithoutPayrollProfessionalTaxPayableMappingsInput>, Prisma.FinanceAccountUncheckedUpdateWithoutPayrollProfessionalTaxPayableMappingsInput>
+}
+
+export type FinanceAccountUpdateOneRequiredWithoutPayrollOtherDeductionsPayableMappingsNestedInput = {
+  create?: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollOtherDeductionsPayableMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollOtherDeductionsPayableMappingsInput>
+  connectOrCreate?: Prisma.FinanceAccountCreateOrConnectWithoutPayrollOtherDeductionsPayableMappingsInput
+  upsert?: Prisma.FinanceAccountUpsertWithoutPayrollOtherDeductionsPayableMappingsInput
+  connect?: Prisma.FinanceAccountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FinanceAccountUpdateToOneWithWhereWithoutPayrollOtherDeductionsPayableMappingsInput, Prisma.FinanceAccountUpdateWithoutPayrollOtherDeductionsPayableMappingsInput>, Prisma.FinanceAccountUncheckedUpdateWithoutPayrollOtherDeductionsPayableMappingsInput>
+}
+
 export type FinanceAccountCreateWithoutChildAccountsInput = {
   id?: string
   code: string
@@ -590,6 +716,12 @@ export type FinanceAccountCreateWithoutChildAccountsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   parentAccount?: Prisma.FinanceAccountCreateNestedOneWithoutChildAccountsInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutSalaryExpenseAccountInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutAllowancesExpenseAccountInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutSalaryPayableAccountInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutPfPayableAccountInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutProfessionalTaxPayableAccountInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutOtherDeductionsPayableAccountInput
   journalLines?: Prisma.FinanceJournalLineCreateNestedManyWithoutAccountInput
   payments?: Prisma.FinancePaymentCreateNestedManyWithoutAccountInput
 }
@@ -606,6 +738,12 @@ export type FinanceAccountUncheckedCreateWithoutChildAccountsInput = {
   parentAccountId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutSalaryExpenseAccountInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutAllowancesExpenseAccountInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutSalaryPayableAccountInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutPfPayableAccountInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutProfessionalTaxPayableAccountInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutOtherDeductionsPayableAccountInput
   journalLines?: Prisma.FinanceJournalLineUncheckedCreateNestedManyWithoutAccountInput
   payments?: Prisma.FinancePaymentUncheckedCreateNestedManyWithoutAccountInput
 }
@@ -627,6 +765,12 @@ export type FinanceAccountCreateWithoutParentAccountInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   childAccounts?: Prisma.FinanceAccountCreateNestedManyWithoutParentAccountInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutSalaryExpenseAccountInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutAllowancesExpenseAccountInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutSalaryPayableAccountInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutPfPayableAccountInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutProfessionalTaxPayableAccountInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutOtherDeductionsPayableAccountInput
   journalLines?: Prisma.FinanceJournalLineCreateNestedManyWithoutAccountInput
   payments?: Prisma.FinancePaymentCreateNestedManyWithoutAccountInput
 }
@@ -643,6 +787,12 @@ export type FinanceAccountUncheckedCreateWithoutParentAccountInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   childAccounts?: Prisma.FinanceAccountUncheckedCreateNestedManyWithoutParentAccountInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutSalaryExpenseAccountInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutAllowancesExpenseAccountInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutSalaryPayableAccountInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutPfPayableAccountInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutProfessionalTaxPayableAccountInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutOtherDeductionsPayableAccountInput
   journalLines?: Prisma.FinanceJournalLineUncheckedCreateNestedManyWithoutAccountInput
   payments?: Prisma.FinancePaymentUncheckedCreateNestedManyWithoutAccountInput
 }
@@ -680,6 +830,12 @@ export type FinanceAccountUpdateWithoutChildAccountsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAccount?: Prisma.FinanceAccountUpdateOneWithoutChildAccountsNestedInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutSalaryExpenseAccountNestedInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutAllowancesExpenseAccountNestedInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutSalaryPayableAccountNestedInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutPfPayableAccountNestedInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutProfessionalTaxPayableAccountNestedInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutOtherDeductionsPayableAccountNestedInput
   journalLines?: Prisma.FinanceJournalLineUpdateManyWithoutAccountNestedInput
   payments?: Prisma.FinancePaymentUpdateManyWithoutAccountNestedInput
 }
@@ -696,6 +852,12 @@ export type FinanceAccountUncheckedUpdateWithoutChildAccountsInput = {
   parentAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutSalaryExpenseAccountNestedInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutAllowancesExpenseAccountNestedInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutSalaryPayableAccountNestedInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutPfPayableAccountNestedInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutProfessionalTaxPayableAccountNestedInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutOtherDeductionsPayableAccountNestedInput
   journalLines?: Prisma.FinanceJournalLineUncheckedUpdateManyWithoutAccountNestedInput
   payments?: Prisma.FinancePaymentUncheckedUpdateManyWithoutAccountNestedInput
 }
@@ -746,6 +908,12 @@ export type FinanceAccountCreateWithoutJournalLinesInput = {
   updatedAt?: Date | string
   parentAccount?: Prisma.FinanceAccountCreateNestedOneWithoutChildAccountsInput
   childAccounts?: Prisma.FinanceAccountCreateNestedManyWithoutParentAccountInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutSalaryExpenseAccountInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutAllowancesExpenseAccountInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutSalaryPayableAccountInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutPfPayableAccountInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutProfessionalTaxPayableAccountInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutOtherDeductionsPayableAccountInput
   payments?: Prisma.FinancePaymentCreateNestedManyWithoutAccountInput
 }
 
@@ -762,6 +930,12 @@ export type FinanceAccountUncheckedCreateWithoutJournalLinesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   childAccounts?: Prisma.FinanceAccountUncheckedCreateNestedManyWithoutParentAccountInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutSalaryExpenseAccountInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutAllowancesExpenseAccountInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutSalaryPayableAccountInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutPfPayableAccountInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutProfessionalTaxPayableAccountInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutOtherDeductionsPayableAccountInput
   payments?: Prisma.FinancePaymentUncheckedCreateNestedManyWithoutAccountInput
 }
 
@@ -794,6 +968,12 @@ export type FinanceAccountUpdateWithoutJournalLinesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAccount?: Prisma.FinanceAccountUpdateOneWithoutChildAccountsNestedInput
   childAccounts?: Prisma.FinanceAccountUpdateManyWithoutParentAccountNestedInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutSalaryExpenseAccountNestedInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutAllowancesExpenseAccountNestedInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutSalaryPayableAccountNestedInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutPfPayableAccountNestedInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutProfessionalTaxPayableAccountNestedInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutOtherDeductionsPayableAccountNestedInput
   payments?: Prisma.FinancePaymentUpdateManyWithoutAccountNestedInput
 }
 
@@ -810,6 +990,12 @@ export type FinanceAccountUncheckedUpdateWithoutJournalLinesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   childAccounts?: Prisma.FinanceAccountUncheckedUpdateManyWithoutParentAccountNestedInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutSalaryExpenseAccountNestedInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutAllowancesExpenseAccountNestedInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutSalaryPayableAccountNestedInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutPfPayableAccountNestedInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutProfessionalTaxPayableAccountNestedInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutOtherDeductionsPayableAccountNestedInput
   payments?: Prisma.FinancePaymentUncheckedUpdateManyWithoutAccountNestedInput
 }
 
@@ -826,6 +1012,12 @@ export type FinanceAccountCreateWithoutPaymentsInput = {
   updatedAt?: Date | string
   parentAccount?: Prisma.FinanceAccountCreateNestedOneWithoutChildAccountsInput
   childAccounts?: Prisma.FinanceAccountCreateNestedManyWithoutParentAccountInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutSalaryExpenseAccountInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutAllowancesExpenseAccountInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutSalaryPayableAccountInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutPfPayableAccountInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutProfessionalTaxPayableAccountInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutOtherDeductionsPayableAccountInput
   journalLines?: Prisma.FinanceJournalLineCreateNestedManyWithoutAccountInput
 }
 
@@ -842,6 +1034,12 @@ export type FinanceAccountUncheckedCreateWithoutPaymentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   childAccounts?: Prisma.FinanceAccountUncheckedCreateNestedManyWithoutParentAccountInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutSalaryExpenseAccountInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutAllowancesExpenseAccountInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutSalaryPayableAccountInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutPfPayableAccountInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutProfessionalTaxPayableAccountInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutOtherDeductionsPayableAccountInput
   journalLines?: Prisma.FinanceJournalLineUncheckedCreateNestedManyWithoutAccountInput
 }
 
@@ -874,6 +1072,12 @@ export type FinanceAccountUpdateWithoutPaymentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   parentAccount?: Prisma.FinanceAccountUpdateOneWithoutChildAccountsNestedInput
   childAccounts?: Prisma.FinanceAccountUpdateManyWithoutParentAccountNestedInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutSalaryExpenseAccountNestedInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutAllowancesExpenseAccountNestedInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutSalaryPayableAccountNestedInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutPfPayableAccountNestedInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutProfessionalTaxPayableAccountNestedInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutOtherDeductionsPayableAccountNestedInput
   journalLines?: Prisma.FinanceJournalLineUpdateManyWithoutAccountNestedInput
 }
 
@@ -890,7 +1094,637 @@ export type FinanceAccountUncheckedUpdateWithoutPaymentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   childAccounts?: Prisma.FinanceAccountUncheckedUpdateManyWithoutParentAccountNestedInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutSalaryExpenseAccountNestedInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutAllowancesExpenseAccountNestedInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutSalaryPayableAccountNestedInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutPfPayableAccountNestedInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutProfessionalTaxPayableAccountNestedInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutOtherDeductionsPayableAccountNestedInput
   journalLines?: Prisma.FinanceJournalLineUncheckedUpdateManyWithoutAccountNestedInput
+}
+
+export type FinanceAccountCreateWithoutPayrollSalaryExpenseMappingsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  accountType: $Enums.FinanceAccountType
+  accountCategory?: $Enums.FinanceAccountCategory
+  status?: $Enums.FinanceAccountStatus
+  isSystemAccount?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAccount?: Prisma.FinanceAccountCreateNestedOneWithoutChildAccountsInput
+  childAccounts?: Prisma.FinanceAccountCreateNestedManyWithoutParentAccountInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutAllowancesExpenseAccountInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutSalaryPayableAccountInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutPfPayableAccountInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutProfessionalTaxPayableAccountInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutOtherDeductionsPayableAccountInput
+  journalLines?: Prisma.FinanceJournalLineCreateNestedManyWithoutAccountInput
+  payments?: Prisma.FinancePaymentCreateNestedManyWithoutAccountInput
+}
+
+export type FinanceAccountUncheckedCreateWithoutPayrollSalaryExpenseMappingsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  accountType: $Enums.FinanceAccountType
+  accountCategory?: $Enums.FinanceAccountCategory
+  status?: $Enums.FinanceAccountStatus
+  isSystemAccount?: boolean
+  parentAccountId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  childAccounts?: Prisma.FinanceAccountUncheckedCreateNestedManyWithoutParentAccountInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutAllowancesExpenseAccountInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutSalaryPayableAccountInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutPfPayableAccountInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutProfessionalTaxPayableAccountInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutOtherDeductionsPayableAccountInput
+  journalLines?: Prisma.FinanceJournalLineUncheckedCreateNestedManyWithoutAccountInput
+  payments?: Prisma.FinancePaymentUncheckedCreateNestedManyWithoutAccountInput
+}
+
+export type FinanceAccountCreateOrConnectWithoutPayrollSalaryExpenseMappingsInput = {
+  where: Prisma.FinanceAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollSalaryExpenseMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollSalaryExpenseMappingsInput>
+}
+
+export type FinanceAccountCreateWithoutPayrollAllowancesExpenseMappingsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  accountType: $Enums.FinanceAccountType
+  accountCategory?: $Enums.FinanceAccountCategory
+  status?: $Enums.FinanceAccountStatus
+  isSystemAccount?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAccount?: Prisma.FinanceAccountCreateNestedOneWithoutChildAccountsInput
+  childAccounts?: Prisma.FinanceAccountCreateNestedManyWithoutParentAccountInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutSalaryExpenseAccountInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutSalaryPayableAccountInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutPfPayableAccountInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutProfessionalTaxPayableAccountInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutOtherDeductionsPayableAccountInput
+  journalLines?: Prisma.FinanceJournalLineCreateNestedManyWithoutAccountInput
+  payments?: Prisma.FinancePaymentCreateNestedManyWithoutAccountInput
+}
+
+export type FinanceAccountUncheckedCreateWithoutPayrollAllowancesExpenseMappingsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  accountType: $Enums.FinanceAccountType
+  accountCategory?: $Enums.FinanceAccountCategory
+  status?: $Enums.FinanceAccountStatus
+  isSystemAccount?: boolean
+  parentAccountId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  childAccounts?: Prisma.FinanceAccountUncheckedCreateNestedManyWithoutParentAccountInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutSalaryExpenseAccountInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutSalaryPayableAccountInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutPfPayableAccountInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutProfessionalTaxPayableAccountInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutOtherDeductionsPayableAccountInput
+  journalLines?: Prisma.FinanceJournalLineUncheckedCreateNestedManyWithoutAccountInput
+  payments?: Prisma.FinancePaymentUncheckedCreateNestedManyWithoutAccountInput
+}
+
+export type FinanceAccountCreateOrConnectWithoutPayrollAllowancesExpenseMappingsInput = {
+  where: Prisma.FinanceAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollAllowancesExpenseMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollAllowancesExpenseMappingsInput>
+}
+
+export type FinanceAccountCreateWithoutPayrollSalaryPayableMappingsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  accountType: $Enums.FinanceAccountType
+  accountCategory?: $Enums.FinanceAccountCategory
+  status?: $Enums.FinanceAccountStatus
+  isSystemAccount?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAccount?: Prisma.FinanceAccountCreateNestedOneWithoutChildAccountsInput
+  childAccounts?: Prisma.FinanceAccountCreateNestedManyWithoutParentAccountInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutSalaryExpenseAccountInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutAllowancesExpenseAccountInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutPfPayableAccountInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutProfessionalTaxPayableAccountInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutOtherDeductionsPayableAccountInput
+  journalLines?: Prisma.FinanceJournalLineCreateNestedManyWithoutAccountInput
+  payments?: Prisma.FinancePaymentCreateNestedManyWithoutAccountInput
+}
+
+export type FinanceAccountUncheckedCreateWithoutPayrollSalaryPayableMappingsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  accountType: $Enums.FinanceAccountType
+  accountCategory?: $Enums.FinanceAccountCategory
+  status?: $Enums.FinanceAccountStatus
+  isSystemAccount?: boolean
+  parentAccountId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  childAccounts?: Prisma.FinanceAccountUncheckedCreateNestedManyWithoutParentAccountInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutSalaryExpenseAccountInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutAllowancesExpenseAccountInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutPfPayableAccountInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutProfessionalTaxPayableAccountInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutOtherDeductionsPayableAccountInput
+  journalLines?: Prisma.FinanceJournalLineUncheckedCreateNestedManyWithoutAccountInput
+  payments?: Prisma.FinancePaymentUncheckedCreateNestedManyWithoutAccountInput
+}
+
+export type FinanceAccountCreateOrConnectWithoutPayrollSalaryPayableMappingsInput = {
+  where: Prisma.FinanceAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollSalaryPayableMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollSalaryPayableMappingsInput>
+}
+
+export type FinanceAccountCreateWithoutPayrollPFPayableMappingsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  accountType: $Enums.FinanceAccountType
+  accountCategory?: $Enums.FinanceAccountCategory
+  status?: $Enums.FinanceAccountStatus
+  isSystemAccount?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAccount?: Prisma.FinanceAccountCreateNestedOneWithoutChildAccountsInput
+  childAccounts?: Prisma.FinanceAccountCreateNestedManyWithoutParentAccountInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutSalaryExpenseAccountInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutAllowancesExpenseAccountInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutSalaryPayableAccountInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutProfessionalTaxPayableAccountInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutOtherDeductionsPayableAccountInput
+  journalLines?: Prisma.FinanceJournalLineCreateNestedManyWithoutAccountInput
+  payments?: Prisma.FinancePaymentCreateNestedManyWithoutAccountInput
+}
+
+export type FinanceAccountUncheckedCreateWithoutPayrollPFPayableMappingsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  accountType: $Enums.FinanceAccountType
+  accountCategory?: $Enums.FinanceAccountCategory
+  status?: $Enums.FinanceAccountStatus
+  isSystemAccount?: boolean
+  parentAccountId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  childAccounts?: Prisma.FinanceAccountUncheckedCreateNestedManyWithoutParentAccountInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutSalaryExpenseAccountInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutAllowancesExpenseAccountInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutSalaryPayableAccountInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutProfessionalTaxPayableAccountInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutOtherDeductionsPayableAccountInput
+  journalLines?: Prisma.FinanceJournalLineUncheckedCreateNestedManyWithoutAccountInput
+  payments?: Prisma.FinancePaymentUncheckedCreateNestedManyWithoutAccountInput
+}
+
+export type FinanceAccountCreateOrConnectWithoutPayrollPFPayableMappingsInput = {
+  where: Prisma.FinanceAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollPFPayableMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollPFPayableMappingsInput>
+}
+
+export type FinanceAccountCreateWithoutPayrollProfessionalTaxPayableMappingsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  accountType: $Enums.FinanceAccountType
+  accountCategory?: $Enums.FinanceAccountCategory
+  status?: $Enums.FinanceAccountStatus
+  isSystemAccount?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAccount?: Prisma.FinanceAccountCreateNestedOneWithoutChildAccountsInput
+  childAccounts?: Prisma.FinanceAccountCreateNestedManyWithoutParentAccountInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutSalaryExpenseAccountInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutAllowancesExpenseAccountInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutSalaryPayableAccountInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutPfPayableAccountInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutOtherDeductionsPayableAccountInput
+  journalLines?: Prisma.FinanceJournalLineCreateNestedManyWithoutAccountInput
+  payments?: Prisma.FinancePaymentCreateNestedManyWithoutAccountInput
+}
+
+export type FinanceAccountUncheckedCreateWithoutPayrollProfessionalTaxPayableMappingsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  accountType: $Enums.FinanceAccountType
+  accountCategory?: $Enums.FinanceAccountCategory
+  status?: $Enums.FinanceAccountStatus
+  isSystemAccount?: boolean
+  parentAccountId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  childAccounts?: Prisma.FinanceAccountUncheckedCreateNestedManyWithoutParentAccountInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutSalaryExpenseAccountInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutAllowancesExpenseAccountInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutSalaryPayableAccountInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutPfPayableAccountInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutOtherDeductionsPayableAccountInput
+  journalLines?: Prisma.FinanceJournalLineUncheckedCreateNestedManyWithoutAccountInput
+  payments?: Prisma.FinancePaymentUncheckedCreateNestedManyWithoutAccountInput
+}
+
+export type FinanceAccountCreateOrConnectWithoutPayrollProfessionalTaxPayableMappingsInput = {
+  where: Prisma.FinanceAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollProfessionalTaxPayableMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollProfessionalTaxPayableMappingsInput>
+}
+
+export type FinanceAccountCreateWithoutPayrollOtherDeductionsPayableMappingsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  accountType: $Enums.FinanceAccountType
+  accountCategory?: $Enums.FinanceAccountCategory
+  status?: $Enums.FinanceAccountStatus
+  isSystemAccount?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  parentAccount?: Prisma.FinanceAccountCreateNestedOneWithoutChildAccountsInput
+  childAccounts?: Prisma.FinanceAccountCreateNestedManyWithoutParentAccountInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutSalaryExpenseAccountInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutAllowancesExpenseAccountInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutSalaryPayableAccountInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutPfPayableAccountInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingCreateNestedManyWithoutProfessionalTaxPayableAccountInput
+  journalLines?: Prisma.FinanceJournalLineCreateNestedManyWithoutAccountInput
+  payments?: Prisma.FinancePaymentCreateNestedManyWithoutAccountInput
+}
+
+export type FinanceAccountUncheckedCreateWithoutPayrollOtherDeductionsPayableMappingsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  accountType: $Enums.FinanceAccountType
+  accountCategory?: $Enums.FinanceAccountCategory
+  status?: $Enums.FinanceAccountStatus
+  isSystemAccount?: boolean
+  parentAccountId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  childAccounts?: Prisma.FinanceAccountUncheckedCreateNestedManyWithoutParentAccountInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutSalaryExpenseAccountInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutAllowancesExpenseAccountInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutSalaryPayableAccountInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutPfPayableAccountInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUncheckedCreateNestedManyWithoutProfessionalTaxPayableAccountInput
+  journalLines?: Prisma.FinanceJournalLineUncheckedCreateNestedManyWithoutAccountInput
+  payments?: Prisma.FinancePaymentUncheckedCreateNestedManyWithoutAccountInput
+}
+
+export type FinanceAccountCreateOrConnectWithoutPayrollOtherDeductionsPayableMappingsInput = {
+  where: Prisma.FinanceAccountWhereUniqueInput
+  create: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollOtherDeductionsPayableMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollOtherDeductionsPayableMappingsInput>
+}
+
+export type FinanceAccountUpsertWithoutPayrollSalaryExpenseMappingsInput = {
+  update: Prisma.XOR<Prisma.FinanceAccountUpdateWithoutPayrollSalaryExpenseMappingsInput, Prisma.FinanceAccountUncheckedUpdateWithoutPayrollSalaryExpenseMappingsInput>
+  create: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollSalaryExpenseMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollSalaryExpenseMappingsInput>
+  where?: Prisma.FinanceAccountWhereInput
+}
+
+export type FinanceAccountUpdateToOneWithWhereWithoutPayrollSalaryExpenseMappingsInput = {
+  where?: Prisma.FinanceAccountWhereInput
+  data: Prisma.XOR<Prisma.FinanceAccountUpdateWithoutPayrollSalaryExpenseMappingsInput, Prisma.FinanceAccountUncheckedUpdateWithoutPayrollSalaryExpenseMappingsInput>
+}
+
+export type FinanceAccountUpdateWithoutPayrollSalaryExpenseMappingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.EnumFinanceAccountTypeFieldUpdateOperationsInput | $Enums.FinanceAccountType
+  accountCategory?: Prisma.EnumFinanceAccountCategoryFieldUpdateOperationsInput | $Enums.FinanceAccountCategory
+  status?: Prisma.EnumFinanceAccountStatusFieldUpdateOperationsInput | $Enums.FinanceAccountStatus
+  isSystemAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAccount?: Prisma.FinanceAccountUpdateOneWithoutChildAccountsNestedInput
+  childAccounts?: Prisma.FinanceAccountUpdateManyWithoutParentAccountNestedInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutAllowancesExpenseAccountNestedInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutSalaryPayableAccountNestedInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutPfPayableAccountNestedInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutProfessionalTaxPayableAccountNestedInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutOtherDeductionsPayableAccountNestedInput
+  journalLines?: Prisma.FinanceJournalLineUpdateManyWithoutAccountNestedInput
+  payments?: Prisma.FinancePaymentUpdateManyWithoutAccountNestedInput
+}
+
+export type FinanceAccountUncheckedUpdateWithoutPayrollSalaryExpenseMappingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.EnumFinanceAccountTypeFieldUpdateOperationsInput | $Enums.FinanceAccountType
+  accountCategory?: Prisma.EnumFinanceAccountCategoryFieldUpdateOperationsInput | $Enums.FinanceAccountCategory
+  status?: Prisma.EnumFinanceAccountStatusFieldUpdateOperationsInput | $Enums.FinanceAccountStatus
+  isSystemAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  childAccounts?: Prisma.FinanceAccountUncheckedUpdateManyWithoutParentAccountNestedInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutAllowancesExpenseAccountNestedInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutSalaryPayableAccountNestedInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutPfPayableAccountNestedInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutProfessionalTaxPayableAccountNestedInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutOtherDeductionsPayableAccountNestedInput
+  journalLines?: Prisma.FinanceJournalLineUncheckedUpdateManyWithoutAccountNestedInput
+  payments?: Prisma.FinancePaymentUncheckedUpdateManyWithoutAccountNestedInput
+}
+
+export type FinanceAccountUpsertWithoutPayrollAllowancesExpenseMappingsInput = {
+  update: Prisma.XOR<Prisma.FinanceAccountUpdateWithoutPayrollAllowancesExpenseMappingsInput, Prisma.FinanceAccountUncheckedUpdateWithoutPayrollAllowancesExpenseMappingsInput>
+  create: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollAllowancesExpenseMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollAllowancesExpenseMappingsInput>
+  where?: Prisma.FinanceAccountWhereInput
+}
+
+export type FinanceAccountUpdateToOneWithWhereWithoutPayrollAllowancesExpenseMappingsInput = {
+  where?: Prisma.FinanceAccountWhereInput
+  data: Prisma.XOR<Prisma.FinanceAccountUpdateWithoutPayrollAllowancesExpenseMappingsInput, Prisma.FinanceAccountUncheckedUpdateWithoutPayrollAllowancesExpenseMappingsInput>
+}
+
+export type FinanceAccountUpdateWithoutPayrollAllowancesExpenseMappingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.EnumFinanceAccountTypeFieldUpdateOperationsInput | $Enums.FinanceAccountType
+  accountCategory?: Prisma.EnumFinanceAccountCategoryFieldUpdateOperationsInput | $Enums.FinanceAccountCategory
+  status?: Prisma.EnumFinanceAccountStatusFieldUpdateOperationsInput | $Enums.FinanceAccountStatus
+  isSystemAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAccount?: Prisma.FinanceAccountUpdateOneWithoutChildAccountsNestedInput
+  childAccounts?: Prisma.FinanceAccountUpdateManyWithoutParentAccountNestedInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutSalaryExpenseAccountNestedInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutSalaryPayableAccountNestedInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutPfPayableAccountNestedInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutProfessionalTaxPayableAccountNestedInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutOtherDeductionsPayableAccountNestedInput
+  journalLines?: Prisma.FinanceJournalLineUpdateManyWithoutAccountNestedInput
+  payments?: Prisma.FinancePaymentUpdateManyWithoutAccountNestedInput
+}
+
+export type FinanceAccountUncheckedUpdateWithoutPayrollAllowancesExpenseMappingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.EnumFinanceAccountTypeFieldUpdateOperationsInput | $Enums.FinanceAccountType
+  accountCategory?: Prisma.EnumFinanceAccountCategoryFieldUpdateOperationsInput | $Enums.FinanceAccountCategory
+  status?: Prisma.EnumFinanceAccountStatusFieldUpdateOperationsInput | $Enums.FinanceAccountStatus
+  isSystemAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  childAccounts?: Prisma.FinanceAccountUncheckedUpdateManyWithoutParentAccountNestedInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutSalaryExpenseAccountNestedInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutSalaryPayableAccountNestedInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutPfPayableAccountNestedInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutProfessionalTaxPayableAccountNestedInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutOtherDeductionsPayableAccountNestedInput
+  journalLines?: Prisma.FinanceJournalLineUncheckedUpdateManyWithoutAccountNestedInput
+  payments?: Prisma.FinancePaymentUncheckedUpdateManyWithoutAccountNestedInput
+}
+
+export type FinanceAccountUpsertWithoutPayrollSalaryPayableMappingsInput = {
+  update: Prisma.XOR<Prisma.FinanceAccountUpdateWithoutPayrollSalaryPayableMappingsInput, Prisma.FinanceAccountUncheckedUpdateWithoutPayrollSalaryPayableMappingsInput>
+  create: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollSalaryPayableMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollSalaryPayableMappingsInput>
+  where?: Prisma.FinanceAccountWhereInput
+}
+
+export type FinanceAccountUpdateToOneWithWhereWithoutPayrollSalaryPayableMappingsInput = {
+  where?: Prisma.FinanceAccountWhereInput
+  data: Prisma.XOR<Prisma.FinanceAccountUpdateWithoutPayrollSalaryPayableMappingsInput, Prisma.FinanceAccountUncheckedUpdateWithoutPayrollSalaryPayableMappingsInput>
+}
+
+export type FinanceAccountUpdateWithoutPayrollSalaryPayableMappingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.EnumFinanceAccountTypeFieldUpdateOperationsInput | $Enums.FinanceAccountType
+  accountCategory?: Prisma.EnumFinanceAccountCategoryFieldUpdateOperationsInput | $Enums.FinanceAccountCategory
+  status?: Prisma.EnumFinanceAccountStatusFieldUpdateOperationsInput | $Enums.FinanceAccountStatus
+  isSystemAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAccount?: Prisma.FinanceAccountUpdateOneWithoutChildAccountsNestedInput
+  childAccounts?: Prisma.FinanceAccountUpdateManyWithoutParentAccountNestedInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutSalaryExpenseAccountNestedInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutAllowancesExpenseAccountNestedInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutPfPayableAccountNestedInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutProfessionalTaxPayableAccountNestedInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutOtherDeductionsPayableAccountNestedInput
+  journalLines?: Prisma.FinanceJournalLineUpdateManyWithoutAccountNestedInput
+  payments?: Prisma.FinancePaymentUpdateManyWithoutAccountNestedInput
+}
+
+export type FinanceAccountUncheckedUpdateWithoutPayrollSalaryPayableMappingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.EnumFinanceAccountTypeFieldUpdateOperationsInput | $Enums.FinanceAccountType
+  accountCategory?: Prisma.EnumFinanceAccountCategoryFieldUpdateOperationsInput | $Enums.FinanceAccountCategory
+  status?: Prisma.EnumFinanceAccountStatusFieldUpdateOperationsInput | $Enums.FinanceAccountStatus
+  isSystemAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  childAccounts?: Prisma.FinanceAccountUncheckedUpdateManyWithoutParentAccountNestedInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutSalaryExpenseAccountNestedInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutAllowancesExpenseAccountNestedInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutPfPayableAccountNestedInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutProfessionalTaxPayableAccountNestedInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutOtherDeductionsPayableAccountNestedInput
+  journalLines?: Prisma.FinanceJournalLineUncheckedUpdateManyWithoutAccountNestedInput
+  payments?: Prisma.FinancePaymentUncheckedUpdateManyWithoutAccountNestedInput
+}
+
+export type FinanceAccountUpsertWithoutPayrollPFPayableMappingsInput = {
+  update: Prisma.XOR<Prisma.FinanceAccountUpdateWithoutPayrollPFPayableMappingsInput, Prisma.FinanceAccountUncheckedUpdateWithoutPayrollPFPayableMappingsInput>
+  create: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollPFPayableMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollPFPayableMappingsInput>
+  where?: Prisma.FinanceAccountWhereInput
+}
+
+export type FinanceAccountUpdateToOneWithWhereWithoutPayrollPFPayableMappingsInput = {
+  where?: Prisma.FinanceAccountWhereInput
+  data: Prisma.XOR<Prisma.FinanceAccountUpdateWithoutPayrollPFPayableMappingsInput, Prisma.FinanceAccountUncheckedUpdateWithoutPayrollPFPayableMappingsInput>
+}
+
+export type FinanceAccountUpdateWithoutPayrollPFPayableMappingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.EnumFinanceAccountTypeFieldUpdateOperationsInput | $Enums.FinanceAccountType
+  accountCategory?: Prisma.EnumFinanceAccountCategoryFieldUpdateOperationsInput | $Enums.FinanceAccountCategory
+  status?: Prisma.EnumFinanceAccountStatusFieldUpdateOperationsInput | $Enums.FinanceAccountStatus
+  isSystemAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAccount?: Prisma.FinanceAccountUpdateOneWithoutChildAccountsNestedInput
+  childAccounts?: Prisma.FinanceAccountUpdateManyWithoutParentAccountNestedInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutSalaryExpenseAccountNestedInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutAllowancesExpenseAccountNestedInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutSalaryPayableAccountNestedInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutProfessionalTaxPayableAccountNestedInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutOtherDeductionsPayableAccountNestedInput
+  journalLines?: Prisma.FinanceJournalLineUpdateManyWithoutAccountNestedInput
+  payments?: Prisma.FinancePaymentUpdateManyWithoutAccountNestedInput
+}
+
+export type FinanceAccountUncheckedUpdateWithoutPayrollPFPayableMappingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.EnumFinanceAccountTypeFieldUpdateOperationsInput | $Enums.FinanceAccountType
+  accountCategory?: Prisma.EnumFinanceAccountCategoryFieldUpdateOperationsInput | $Enums.FinanceAccountCategory
+  status?: Prisma.EnumFinanceAccountStatusFieldUpdateOperationsInput | $Enums.FinanceAccountStatus
+  isSystemAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  childAccounts?: Prisma.FinanceAccountUncheckedUpdateManyWithoutParentAccountNestedInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutSalaryExpenseAccountNestedInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutAllowancesExpenseAccountNestedInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutSalaryPayableAccountNestedInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutProfessionalTaxPayableAccountNestedInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutOtherDeductionsPayableAccountNestedInput
+  journalLines?: Prisma.FinanceJournalLineUncheckedUpdateManyWithoutAccountNestedInput
+  payments?: Prisma.FinancePaymentUncheckedUpdateManyWithoutAccountNestedInput
+}
+
+export type FinanceAccountUpsertWithoutPayrollProfessionalTaxPayableMappingsInput = {
+  update: Prisma.XOR<Prisma.FinanceAccountUpdateWithoutPayrollProfessionalTaxPayableMappingsInput, Prisma.FinanceAccountUncheckedUpdateWithoutPayrollProfessionalTaxPayableMappingsInput>
+  create: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollProfessionalTaxPayableMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollProfessionalTaxPayableMappingsInput>
+  where?: Prisma.FinanceAccountWhereInput
+}
+
+export type FinanceAccountUpdateToOneWithWhereWithoutPayrollProfessionalTaxPayableMappingsInput = {
+  where?: Prisma.FinanceAccountWhereInput
+  data: Prisma.XOR<Prisma.FinanceAccountUpdateWithoutPayrollProfessionalTaxPayableMappingsInput, Prisma.FinanceAccountUncheckedUpdateWithoutPayrollProfessionalTaxPayableMappingsInput>
+}
+
+export type FinanceAccountUpdateWithoutPayrollProfessionalTaxPayableMappingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.EnumFinanceAccountTypeFieldUpdateOperationsInput | $Enums.FinanceAccountType
+  accountCategory?: Prisma.EnumFinanceAccountCategoryFieldUpdateOperationsInput | $Enums.FinanceAccountCategory
+  status?: Prisma.EnumFinanceAccountStatusFieldUpdateOperationsInput | $Enums.FinanceAccountStatus
+  isSystemAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAccount?: Prisma.FinanceAccountUpdateOneWithoutChildAccountsNestedInput
+  childAccounts?: Prisma.FinanceAccountUpdateManyWithoutParentAccountNestedInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutSalaryExpenseAccountNestedInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutAllowancesExpenseAccountNestedInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutSalaryPayableAccountNestedInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutPfPayableAccountNestedInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutOtherDeductionsPayableAccountNestedInput
+  journalLines?: Prisma.FinanceJournalLineUpdateManyWithoutAccountNestedInput
+  payments?: Prisma.FinancePaymentUpdateManyWithoutAccountNestedInput
+}
+
+export type FinanceAccountUncheckedUpdateWithoutPayrollProfessionalTaxPayableMappingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.EnumFinanceAccountTypeFieldUpdateOperationsInput | $Enums.FinanceAccountType
+  accountCategory?: Prisma.EnumFinanceAccountCategoryFieldUpdateOperationsInput | $Enums.FinanceAccountCategory
+  status?: Prisma.EnumFinanceAccountStatusFieldUpdateOperationsInput | $Enums.FinanceAccountStatus
+  isSystemAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  childAccounts?: Prisma.FinanceAccountUncheckedUpdateManyWithoutParentAccountNestedInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutSalaryExpenseAccountNestedInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutAllowancesExpenseAccountNestedInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutSalaryPayableAccountNestedInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutPfPayableAccountNestedInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutOtherDeductionsPayableAccountNestedInput
+  journalLines?: Prisma.FinanceJournalLineUncheckedUpdateManyWithoutAccountNestedInput
+  payments?: Prisma.FinancePaymentUncheckedUpdateManyWithoutAccountNestedInput
+}
+
+export type FinanceAccountUpsertWithoutPayrollOtherDeductionsPayableMappingsInput = {
+  update: Prisma.XOR<Prisma.FinanceAccountUpdateWithoutPayrollOtherDeductionsPayableMappingsInput, Prisma.FinanceAccountUncheckedUpdateWithoutPayrollOtherDeductionsPayableMappingsInput>
+  create: Prisma.XOR<Prisma.FinanceAccountCreateWithoutPayrollOtherDeductionsPayableMappingsInput, Prisma.FinanceAccountUncheckedCreateWithoutPayrollOtherDeductionsPayableMappingsInput>
+  where?: Prisma.FinanceAccountWhereInput
+}
+
+export type FinanceAccountUpdateToOneWithWhereWithoutPayrollOtherDeductionsPayableMappingsInput = {
+  where?: Prisma.FinanceAccountWhereInput
+  data: Prisma.XOR<Prisma.FinanceAccountUpdateWithoutPayrollOtherDeductionsPayableMappingsInput, Prisma.FinanceAccountUncheckedUpdateWithoutPayrollOtherDeductionsPayableMappingsInput>
+}
+
+export type FinanceAccountUpdateWithoutPayrollOtherDeductionsPayableMappingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.EnumFinanceAccountTypeFieldUpdateOperationsInput | $Enums.FinanceAccountType
+  accountCategory?: Prisma.EnumFinanceAccountCategoryFieldUpdateOperationsInput | $Enums.FinanceAccountCategory
+  status?: Prisma.EnumFinanceAccountStatusFieldUpdateOperationsInput | $Enums.FinanceAccountStatus
+  isSystemAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentAccount?: Prisma.FinanceAccountUpdateOneWithoutChildAccountsNestedInput
+  childAccounts?: Prisma.FinanceAccountUpdateManyWithoutParentAccountNestedInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutSalaryExpenseAccountNestedInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutAllowancesExpenseAccountNestedInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutSalaryPayableAccountNestedInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutPfPayableAccountNestedInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutProfessionalTaxPayableAccountNestedInput
+  journalLines?: Prisma.FinanceJournalLineUpdateManyWithoutAccountNestedInput
+  payments?: Prisma.FinancePaymentUpdateManyWithoutAccountNestedInput
+}
+
+export type FinanceAccountUncheckedUpdateWithoutPayrollOtherDeductionsPayableMappingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.EnumFinanceAccountTypeFieldUpdateOperationsInput | $Enums.FinanceAccountType
+  accountCategory?: Prisma.EnumFinanceAccountCategoryFieldUpdateOperationsInput | $Enums.FinanceAccountCategory
+  status?: Prisma.EnumFinanceAccountStatusFieldUpdateOperationsInput | $Enums.FinanceAccountStatus
+  isSystemAccount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parentAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  childAccounts?: Prisma.FinanceAccountUncheckedUpdateManyWithoutParentAccountNestedInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutSalaryExpenseAccountNestedInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutAllowancesExpenseAccountNestedInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutSalaryPayableAccountNestedInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutPfPayableAccountNestedInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutProfessionalTaxPayableAccountNestedInput
+  journalLines?: Prisma.FinanceJournalLineUncheckedUpdateManyWithoutAccountNestedInput
+  payments?: Prisma.FinancePaymentUncheckedUpdateManyWithoutAccountNestedInput
 }
 
 export type FinanceAccountCreateManyParentAccountInput = {
@@ -918,6 +1752,12 @@ export type FinanceAccountUpdateWithoutParentAccountInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   childAccounts?: Prisma.FinanceAccountUpdateManyWithoutParentAccountNestedInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutSalaryExpenseAccountNestedInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutAllowancesExpenseAccountNestedInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutSalaryPayableAccountNestedInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutPfPayableAccountNestedInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutProfessionalTaxPayableAccountNestedInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUpdateManyWithoutOtherDeductionsPayableAccountNestedInput
   journalLines?: Prisma.FinanceJournalLineUpdateManyWithoutAccountNestedInput
   payments?: Prisma.FinancePaymentUpdateManyWithoutAccountNestedInput
 }
@@ -934,6 +1774,12 @@ export type FinanceAccountUncheckedUpdateWithoutParentAccountInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   childAccounts?: Prisma.FinanceAccountUncheckedUpdateManyWithoutParentAccountNestedInput
+  payrollSalaryExpenseMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutSalaryExpenseAccountNestedInput
+  payrollAllowancesExpenseMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutAllowancesExpenseAccountNestedInput
+  payrollSalaryPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutSalaryPayableAccountNestedInput
+  payrollPFPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutPfPayableAccountNestedInput
+  payrollProfessionalTaxPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutProfessionalTaxPayableAccountNestedInput
+  payrollOtherDeductionsPayableMappings?: Prisma.PayrollAccountMappingUncheckedUpdateManyWithoutOtherDeductionsPayableAccountNestedInput
   journalLines?: Prisma.FinanceJournalLineUncheckedUpdateManyWithoutAccountNestedInput
   payments?: Prisma.FinancePaymentUncheckedUpdateManyWithoutAccountNestedInput
 }
@@ -958,12 +1804,24 @@ export type FinanceAccountUncheckedUpdateManyWithoutParentAccountInput = {
 
 export type FinanceAccountCountOutputType = {
   childAccounts: number
+  payrollSalaryExpenseMappings: number
+  payrollAllowancesExpenseMappings: number
+  payrollSalaryPayableMappings: number
+  payrollPFPayableMappings: number
+  payrollProfessionalTaxPayableMappings: number
+  payrollOtherDeductionsPayableMappings: number
   journalLines: number
   payments: number
 }
 
 export type FinanceAccountCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   childAccounts?: boolean | FinanceAccountCountOutputTypeCountChildAccountsArgs
+  payrollSalaryExpenseMappings?: boolean | FinanceAccountCountOutputTypeCountPayrollSalaryExpenseMappingsArgs
+  payrollAllowancesExpenseMappings?: boolean | FinanceAccountCountOutputTypeCountPayrollAllowancesExpenseMappingsArgs
+  payrollSalaryPayableMappings?: boolean | FinanceAccountCountOutputTypeCountPayrollSalaryPayableMappingsArgs
+  payrollPFPayableMappings?: boolean | FinanceAccountCountOutputTypeCountPayrollPFPayableMappingsArgs
+  payrollProfessionalTaxPayableMappings?: boolean | FinanceAccountCountOutputTypeCountPayrollProfessionalTaxPayableMappingsArgs
+  payrollOtherDeductionsPayableMappings?: boolean | FinanceAccountCountOutputTypeCountPayrollOtherDeductionsPayableMappingsArgs
   journalLines?: boolean | FinanceAccountCountOutputTypeCountJournalLinesArgs
   payments?: boolean | FinanceAccountCountOutputTypeCountPaymentsArgs
 }
@@ -983,6 +1841,48 @@ export type FinanceAccountCountOutputTypeDefaultArgs<ExtArgs extends runtime.Typ
  */
 export type FinanceAccountCountOutputTypeCountChildAccountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.FinanceAccountWhereInput
+}
+
+/**
+ * FinanceAccountCountOutputType without action
+ */
+export type FinanceAccountCountOutputTypeCountPayrollSalaryExpenseMappingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayrollAccountMappingWhereInput
+}
+
+/**
+ * FinanceAccountCountOutputType without action
+ */
+export type FinanceAccountCountOutputTypeCountPayrollAllowancesExpenseMappingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayrollAccountMappingWhereInput
+}
+
+/**
+ * FinanceAccountCountOutputType without action
+ */
+export type FinanceAccountCountOutputTypeCountPayrollSalaryPayableMappingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayrollAccountMappingWhereInput
+}
+
+/**
+ * FinanceAccountCountOutputType without action
+ */
+export type FinanceAccountCountOutputTypeCountPayrollPFPayableMappingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayrollAccountMappingWhereInput
+}
+
+/**
+ * FinanceAccountCountOutputType without action
+ */
+export type FinanceAccountCountOutputTypeCountPayrollProfessionalTaxPayableMappingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayrollAccountMappingWhereInput
+}
+
+/**
+ * FinanceAccountCountOutputType without action
+ */
+export type FinanceAccountCountOutputTypeCountPayrollOtherDeductionsPayableMappingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayrollAccountMappingWhereInput
 }
 
 /**
@@ -1014,6 +1914,12 @@ export type FinanceAccountSelect<ExtArgs extends runtime.Types.Extensions.Intern
   updatedAt?: boolean
   parentAccount?: boolean | Prisma.FinanceAccount$parentAccountArgs<ExtArgs>
   childAccounts?: boolean | Prisma.FinanceAccount$childAccountsArgs<ExtArgs>
+  payrollSalaryExpenseMappings?: boolean | Prisma.FinanceAccount$payrollSalaryExpenseMappingsArgs<ExtArgs>
+  payrollAllowancesExpenseMappings?: boolean | Prisma.FinanceAccount$payrollAllowancesExpenseMappingsArgs<ExtArgs>
+  payrollSalaryPayableMappings?: boolean | Prisma.FinanceAccount$payrollSalaryPayableMappingsArgs<ExtArgs>
+  payrollPFPayableMappings?: boolean | Prisma.FinanceAccount$payrollPFPayableMappingsArgs<ExtArgs>
+  payrollProfessionalTaxPayableMappings?: boolean | Prisma.FinanceAccount$payrollProfessionalTaxPayableMappingsArgs<ExtArgs>
+  payrollOtherDeductionsPayableMappings?: boolean | Prisma.FinanceAccount$payrollOtherDeductionsPayableMappingsArgs<ExtArgs>
   journalLines?: boolean | Prisma.FinanceAccount$journalLinesArgs<ExtArgs>
   payments?: boolean | Prisma.FinanceAccount$paymentsArgs<ExtArgs>
   _count?: boolean | Prisma.FinanceAccountCountOutputTypeDefaultArgs<ExtArgs>
@@ -1067,6 +1973,12 @@ export type FinanceAccountOmit<ExtArgs extends runtime.Types.Extensions.Internal
 export type FinanceAccountInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   parentAccount?: boolean | Prisma.FinanceAccount$parentAccountArgs<ExtArgs>
   childAccounts?: boolean | Prisma.FinanceAccount$childAccountsArgs<ExtArgs>
+  payrollSalaryExpenseMappings?: boolean | Prisma.FinanceAccount$payrollSalaryExpenseMappingsArgs<ExtArgs>
+  payrollAllowancesExpenseMappings?: boolean | Prisma.FinanceAccount$payrollAllowancesExpenseMappingsArgs<ExtArgs>
+  payrollSalaryPayableMappings?: boolean | Prisma.FinanceAccount$payrollSalaryPayableMappingsArgs<ExtArgs>
+  payrollPFPayableMappings?: boolean | Prisma.FinanceAccount$payrollPFPayableMappingsArgs<ExtArgs>
+  payrollProfessionalTaxPayableMappings?: boolean | Prisma.FinanceAccount$payrollProfessionalTaxPayableMappingsArgs<ExtArgs>
+  payrollOtherDeductionsPayableMappings?: boolean | Prisma.FinanceAccount$payrollOtherDeductionsPayableMappingsArgs<ExtArgs>
   journalLines?: boolean | Prisma.FinanceAccount$journalLinesArgs<ExtArgs>
   payments?: boolean | Prisma.FinanceAccount$paymentsArgs<ExtArgs>
   _count?: boolean | Prisma.FinanceAccountCountOutputTypeDefaultArgs<ExtArgs>
@@ -1083,6 +1995,12 @@ export type $FinanceAccountPayload<ExtArgs extends runtime.Types.Extensions.Inte
   objects: {
     parentAccount: Prisma.$FinanceAccountPayload<ExtArgs> | null
     childAccounts: Prisma.$FinanceAccountPayload<ExtArgs>[]
+    payrollSalaryExpenseMappings: Prisma.$PayrollAccountMappingPayload<ExtArgs>[]
+    payrollAllowancesExpenseMappings: Prisma.$PayrollAccountMappingPayload<ExtArgs>[]
+    payrollSalaryPayableMappings: Prisma.$PayrollAccountMappingPayload<ExtArgs>[]
+    payrollPFPayableMappings: Prisma.$PayrollAccountMappingPayload<ExtArgs>[]
+    payrollProfessionalTaxPayableMappings: Prisma.$PayrollAccountMappingPayload<ExtArgs>[]
+    payrollOtherDeductionsPayableMappings: Prisma.$PayrollAccountMappingPayload<ExtArgs>[]
     journalLines: Prisma.$FinanceJournalLinePayload<ExtArgs>[]
     payments: Prisma.$FinancePaymentPayload<ExtArgs>[]
   }
@@ -1494,6 +2412,12 @@ export interface Prisma__FinanceAccountClient<T, Null = never, ExtArgs extends r
   readonly [Symbol.toStringTag]: "PrismaPromise"
   parentAccount<T extends Prisma.FinanceAccount$parentAccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceAccount$parentAccountArgs<ExtArgs>>): Prisma.Prisma__FinanceAccountClient<runtime.Types.Result.GetResult<Prisma.$FinanceAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   childAccounts<T extends Prisma.FinanceAccount$childAccountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceAccount$childAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FinanceAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payrollSalaryExpenseMappings<T extends Prisma.FinanceAccount$payrollSalaryExpenseMappingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceAccount$payrollSalaryExpenseMappingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollAccountMappingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payrollAllowancesExpenseMappings<T extends Prisma.FinanceAccount$payrollAllowancesExpenseMappingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceAccount$payrollAllowancesExpenseMappingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollAccountMappingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payrollSalaryPayableMappings<T extends Prisma.FinanceAccount$payrollSalaryPayableMappingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceAccount$payrollSalaryPayableMappingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollAccountMappingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payrollPFPayableMappings<T extends Prisma.FinanceAccount$payrollPFPayableMappingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceAccount$payrollPFPayableMappingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollAccountMappingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payrollProfessionalTaxPayableMappings<T extends Prisma.FinanceAccount$payrollProfessionalTaxPayableMappingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceAccount$payrollProfessionalTaxPayableMappingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollAccountMappingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payrollOtherDeductionsPayableMappings<T extends Prisma.FinanceAccount$payrollOtherDeductionsPayableMappingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceAccount$payrollOtherDeductionsPayableMappingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollAccountMappingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   journalLines<T extends Prisma.FinanceAccount$journalLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceAccount$journalLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FinanceJournalLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.FinanceAccount$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceAccount$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FinancePaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1977,6 +2901,150 @@ export type FinanceAccount$childAccountsArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.FinanceAccountScalarFieldEnum | Prisma.FinanceAccountScalarFieldEnum[]
+}
+
+/**
+ * FinanceAccount.payrollSalaryExpenseMappings
+ */
+export type FinanceAccount$payrollSalaryExpenseMappingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayrollAccountMapping
+   */
+  select?: Prisma.PayrollAccountMappingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayrollAccountMapping
+   */
+  omit?: Prisma.PayrollAccountMappingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayrollAccountMappingInclude<ExtArgs> | null
+  where?: Prisma.PayrollAccountMappingWhereInput
+  orderBy?: Prisma.PayrollAccountMappingOrderByWithRelationInput | Prisma.PayrollAccountMappingOrderByWithRelationInput[]
+  cursor?: Prisma.PayrollAccountMappingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayrollAccountMappingScalarFieldEnum | Prisma.PayrollAccountMappingScalarFieldEnum[]
+}
+
+/**
+ * FinanceAccount.payrollAllowancesExpenseMappings
+ */
+export type FinanceAccount$payrollAllowancesExpenseMappingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayrollAccountMapping
+   */
+  select?: Prisma.PayrollAccountMappingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayrollAccountMapping
+   */
+  omit?: Prisma.PayrollAccountMappingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayrollAccountMappingInclude<ExtArgs> | null
+  where?: Prisma.PayrollAccountMappingWhereInput
+  orderBy?: Prisma.PayrollAccountMappingOrderByWithRelationInput | Prisma.PayrollAccountMappingOrderByWithRelationInput[]
+  cursor?: Prisma.PayrollAccountMappingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayrollAccountMappingScalarFieldEnum | Prisma.PayrollAccountMappingScalarFieldEnum[]
+}
+
+/**
+ * FinanceAccount.payrollSalaryPayableMappings
+ */
+export type FinanceAccount$payrollSalaryPayableMappingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayrollAccountMapping
+   */
+  select?: Prisma.PayrollAccountMappingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayrollAccountMapping
+   */
+  omit?: Prisma.PayrollAccountMappingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayrollAccountMappingInclude<ExtArgs> | null
+  where?: Prisma.PayrollAccountMappingWhereInput
+  orderBy?: Prisma.PayrollAccountMappingOrderByWithRelationInput | Prisma.PayrollAccountMappingOrderByWithRelationInput[]
+  cursor?: Prisma.PayrollAccountMappingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayrollAccountMappingScalarFieldEnum | Prisma.PayrollAccountMappingScalarFieldEnum[]
+}
+
+/**
+ * FinanceAccount.payrollPFPayableMappings
+ */
+export type FinanceAccount$payrollPFPayableMappingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayrollAccountMapping
+   */
+  select?: Prisma.PayrollAccountMappingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayrollAccountMapping
+   */
+  omit?: Prisma.PayrollAccountMappingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayrollAccountMappingInclude<ExtArgs> | null
+  where?: Prisma.PayrollAccountMappingWhereInput
+  orderBy?: Prisma.PayrollAccountMappingOrderByWithRelationInput | Prisma.PayrollAccountMappingOrderByWithRelationInput[]
+  cursor?: Prisma.PayrollAccountMappingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayrollAccountMappingScalarFieldEnum | Prisma.PayrollAccountMappingScalarFieldEnum[]
+}
+
+/**
+ * FinanceAccount.payrollProfessionalTaxPayableMappings
+ */
+export type FinanceAccount$payrollProfessionalTaxPayableMappingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayrollAccountMapping
+   */
+  select?: Prisma.PayrollAccountMappingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayrollAccountMapping
+   */
+  omit?: Prisma.PayrollAccountMappingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayrollAccountMappingInclude<ExtArgs> | null
+  where?: Prisma.PayrollAccountMappingWhereInput
+  orderBy?: Prisma.PayrollAccountMappingOrderByWithRelationInput | Prisma.PayrollAccountMappingOrderByWithRelationInput[]
+  cursor?: Prisma.PayrollAccountMappingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayrollAccountMappingScalarFieldEnum | Prisma.PayrollAccountMappingScalarFieldEnum[]
+}
+
+/**
+ * FinanceAccount.payrollOtherDeductionsPayableMappings
+ */
+export type FinanceAccount$payrollOtherDeductionsPayableMappingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayrollAccountMapping
+   */
+  select?: Prisma.PayrollAccountMappingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayrollAccountMapping
+   */
+  omit?: Prisma.PayrollAccountMappingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayrollAccountMappingInclude<ExtArgs> | null
+  where?: Prisma.PayrollAccountMappingWhereInput
+  orderBy?: Prisma.PayrollAccountMappingOrderByWithRelationInput | Prisma.PayrollAccountMappingOrderByWithRelationInput[]
+  cursor?: Prisma.PayrollAccountMappingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayrollAccountMappingScalarFieldEnum | Prisma.PayrollAccountMappingScalarFieldEnum[]
 }
 
 /**

@@ -73,13 +73,15 @@ export const getMyPayslipsController = async (
   }
 };
 
+
 export const updatePayrollRunStatusController = async (
   req: Request,
   res: Response,
   next: NextFunction
 ) => {
   try {
-    const db = (req as TenantRequest).tenantDB;
+    const authenticatedReq = req as TenantRequest;
+    const db = authenticatedReq.tenantDB;
     const runId = getRunId(req);
 
     const input = updatePayrollRunStatusSchema.parse(req.body);
@@ -87,15 +89,17 @@ export const updatePayrollRunStatusController = async (
     const result = await updatePayrollRunStatus(
       db,
       runId,
-      input.status
+      input.status,
+      authenticatedReq.user.userId
     );
 
     return res.status(200).json({
       success: true,
       message: "Payroll status updated successfully",
-      data: result,
+      data: result
     });
   } catch (error) {
     next(error);
   }
 };
+

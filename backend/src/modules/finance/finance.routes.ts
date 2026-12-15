@@ -140,7 +140,7 @@ router.get(
 
 router.post(
   "/journals",
-  authorizePermissions("FINANCE:JOURNAL:CREATE"),
+  authorizePermissions("FINANCE:JOURNAL:POST"),
   createFinanceJournalController
 );
 
@@ -158,7 +158,7 @@ router.post(
 
 router.post(
   "/journals/:journalId/reverse",
-  authorizePermissions("FINANCE:JOURNAL:CREATE"),
+  authorizePermissions("FINANCE:JOURNAL:REVERSE"),
   reverseFinanceJournalController
 );
 

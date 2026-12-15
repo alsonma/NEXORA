@@ -341,6 +341,16 @@ const permissionDefinitions = [
     name: "Update Draft Journal Entries",
     module: "FINANCE"
   },
+  {
+    code: "FINANCE:JOURNAL:POST",
+    name: "Post Journal Entries",
+    module: "FINANCE"
+  },
+  {
+    code: "FINANCE:JOURNAL:REVERSE",
+    name: "Reverse Posted Journal Entries",
+    module: "FINANCE"
+  },
 
   // Tax Configuration
   {
@@ -729,6 +739,8 @@ const roleDefinitions = [
       "FINANCE:ACCOUNT:UPDATE",
       "FINANCE:JOURNAL:READ",
       "FINANCE:JOURNAL:CREATE",
+      "FINANCE:JOURNAL:POST",
+      "FINANCE:JOURNAL:REVERSE",
       "FINANCE:PAYMENT:READ",
       "FINANCE:PAYMENT:CREATE",
       "FINANCE:REPORT:READ",

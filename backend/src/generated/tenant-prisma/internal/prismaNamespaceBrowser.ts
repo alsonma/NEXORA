@@ -88,7 +88,8 @@ export const ModelName = {
   FinanceJournalEntry: 'FinanceJournalEntry',
   FinanceJournalLine: 'FinanceJournalLine',
   FinanceTaxCode: 'FinanceTaxCode',
-  FinancePayment: 'FinancePayment'
+  FinancePayment: 'FinancePayment',
+  PayrollAccountMapping: 'PayrollAccountMapping'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -291,6 +292,7 @@ export const PayrollRunScalarFieldEnum = {
   generatedAt: 'generatedAt',
   approvedAt: 'approvedAt',
   processedAt: 'processedAt',
+  financeJournalEntryId: 'financeJournalEntryId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -786,6 +788,7 @@ export const FinancePaymentScalarFieldEnum = {
   counterpartyName: 'counterpartyName',
   reference: 'reference',
   notes: 'notes',
+  payrollItemId: 'payrollItemId',
   journalEntryId: 'journalEntryId',
   createdByUserId: 'createdByUserId',
   createdAt: 'createdAt',
@@ -793,6 +796,21 @@ export const FinancePaymentScalarFieldEnum = {
 } as const
 
 export type FinancePaymentScalarFieldEnum = (typeof FinancePaymentScalarFieldEnum)[keyof typeof FinancePaymentScalarFieldEnum]
+
+
+export const PayrollAccountMappingScalarFieldEnum = {
+  key: 'key',
+  salaryExpenseAccountId: 'salaryExpenseAccountId',
+  allowancesExpenseAccountId: 'allowancesExpenseAccountId',
+  salaryPayableAccountId: 'salaryPayableAccountId',
+  pfPayableAccountId: 'pfPayableAccountId',
+  professionalTaxPayableAccountId: 'professionalTaxPayableAccountId',
+  otherDeductionsPayableAccountId: 'otherDeductionsPayableAccountId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PayrollAccountMappingScalarFieldEnum = (typeof PayrollAccountMappingScalarFieldEnum)[keyof typeof PayrollAccountMappingScalarFieldEnum]
 
 
 export const SortOrder = {

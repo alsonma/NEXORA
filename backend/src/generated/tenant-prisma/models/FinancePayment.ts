@@ -50,6 +50,7 @@ export type FinancePaymentMinAggregateOutputType = {
   counterpartyName: string | null
   reference: string | null
   notes: string | null
+  payrollItemId: string | null
   journalEntryId: string | null
   createdByUserId: string | null
   createdAt: Date | null
@@ -70,6 +71,7 @@ export type FinancePaymentMaxAggregateOutputType = {
   counterpartyName: string | null
   reference: string | null
   notes: string | null
+  payrollItemId: string | null
   journalEntryId: string | null
   createdByUserId: string | null
   createdAt: Date | null
@@ -90,6 +92,7 @@ export type FinancePaymentCountAggregateOutputType = {
   counterpartyName: number
   reference: number
   notes: number
+  payrollItemId: number
   journalEntryId: number
   createdByUserId: number
   createdAt: number
@@ -122,6 +125,7 @@ export type FinancePaymentMinAggregateInputType = {
   counterpartyName?: true
   reference?: true
   notes?: true
+  payrollItemId?: true
   journalEntryId?: true
   createdByUserId?: true
   createdAt?: true
@@ -142,6 +146,7 @@ export type FinancePaymentMaxAggregateInputType = {
   counterpartyName?: true
   reference?: true
   notes?: true
+  payrollItemId?: true
   journalEntryId?: true
   createdByUserId?: true
   createdAt?: true
@@ -162,6 +167,7 @@ export type FinancePaymentCountAggregateInputType = {
   counterpartyName?: true
   reference?: true
   notes?: true
+  payrollItemId?: true
   journalEntryId?: true
   createdByUserId?: true
   createdAt?: true
@@ -269,6 +275,7 @@ export type FinancePaymentGroupByOutputType = {
   counterpartyName: string | null
   reference: string | null
   notes: string | null
+  payrollItemId: string | null
   journalEntryId: string | null
   createdByUserId: string | null
   createdAt: Date
@@ -312,11 +319,13 @@ export type FinancePaymentWhereInput = {
   counterpartyName?: Prisma.StringNullableFilter<"FinancePayment"> | string | null
   reference?: Prisma.StringNullableFilter<"FinancePayment"> | string | null
   notes?: Prisma.StringNullableFilter<"FinancePayment"> | string | null
+  payrollItemId?: Prisma.StringNullableFilter<"FinancePayment"> | string | null
   journalEntryId?: Prisma.StringNullableFilter<"FinancePayment"> | string | null
   createdByUserId?: Prisma.StringNullableFilter<"FinancePayment"> | string | null
   createdAt?: Prisma.DateTimeFilter<"FinancePayment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"FinancePayment"> | Date | string
   account?: Prisma.XOR<Prisma.FinanceAccountScalarRelationFilter, Prisma.FinanceAccountWhereInput>
+  payrollItem?: Prisma.XOR<Prisma.PayrollItemNullableScalarRelationFilter, Prisma.PayrollItemWhereInput> | null
   journalEntry?: Prisma.XOR<Prisma.FinanceJournalEntryNullableScalarRelationFilter, Prisma.FinanceJournalEntryWhereInput> | null
 }
 
@@ -334,17 +343,20 @@ export type FinancePaymentOrderByWithRelationInput = {
   counterpartyName?: Prisma.SortOrderInput | Prisma.SortOrder
   reference?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  payrollItemId?: Prisma.SortOrderInput | Prisma.SortOrder
   journalEntryId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   account?: Prisma.FinanceAccountOrderByWithRelationInput
+  payrollItem?: Prisma.PayrollItemOrderByWithRelationInput
   journalEntry?: Prisma.FinanceJournalEntryOrderByWithRelationInput
 }
 
 export type FinancePaymentWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   paymentNumber?: string
+  payrollItemId?: string
   journalEntryId?: string
   AND?: Prisma.FinancePaymentWhereInput | Prisma.FinancePaymentWhereInput[]
   OR?: Prisma.FinancePaymentWhereInput[]
@@ -364,8 +376,9 @@ export type FinancePaymentWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"FinancePayment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"FinancePayment"> | Date | string
   account?: Prisma.XOR<Prisma.FinanceAccountScalarRelationFilter, Prisma.FinanceAccountWhereInput>
+  payrollItem?: Prisma.XOR<Prisma.PayrollItemNullableScalarRelationFilter, Prisma.PayrollItemWhereInput> | null
   journalEntry?: Prisma.XOR<Prisma.FinanceJournalEntryNullableScalarRelationFilter, Prisma.FinanceJournalEntryWhereInput> | null
-}, "id" | "paymentNumber" | "journalEntryId">
+}, "id" | "paymentNumber" | "payrollItemId" | "journalEntryId">
 
 export type FinancePaymentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -381,6 +394,7 @@ export type FinancePaymentOrderByWithAggregationInput = {
   counterpartyName?: Prisma.SortOrderInput | Prisma.SortOrder
   reference?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  payrollItemId?: Prisma.SortOrderInput | Prisma.SortOrder
   journalEntryId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -409,6 +423,7 @@ export type FinancePaymentScalarWhereWithAggregatesInput = {
   counterpartyName?: Prisma.StringNullableWithAggregatesFilter<"FinancePayment"> | string | null
   reference?: Prisma.StringNullableWithAggregatesFilter<"FinancePayment"> | string | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"FinancePayment"> | string | null
+  payrollItemId?: Prisma.StringNullableWithAggregatesFilter<"FinancePayment"> | string | null
   journalEntryId?: Prisma.StringNullableWithAggregatesFilter<"FinancePayment"> | string | null
   createdByUserId?: Prisma.StringNullableWithAggregatesFilter<"FinancePayment"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"FinancePayment"> | Date | string
@@ -432,6 +447,7 @@ export type FinancePaymentCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   account: Prisma.FinanceAccountCreateNestedOneWithoutPaymentsInput
+  payrollItem?: Prisma.PayrollItemCreateNestedOneWithoutFinancePaymentInput
   journalEntry?: Prisma.FinanceJournalEntryCreateNestedOneWithoutPaymentInput
 }
 
@@ -449,6 +465,7 @@ export type FinancePaymentUncheckedCreateInput = {
   counterpartyName?: string | null
   reference?: string | null
   notes?: string | null
+  payrollItemId?: string | null
   journalEntryId?: string | null
   createdByUserId?: string | null
   createdAt?: Date | string
@@ -472,6 +489,7 @@ export type FinancePaymentUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   account?: Prisma.FinanceAccountUpdateOneRequiredWithoutPaymentsNestedInput
+  payrollItem?: Prisma.PayrollItemUpdateOneWithoutFinancePaymentNestedInput
   journalEntry?: Prisma.FinanceJournalEntryUpdateOneWithoutPaymentNestedInput
 }
 
@@ -489,6 +507,7 @@ export type FinancePaymentUncheckedUpdateInput = {
   counterpartyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payrollItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   journalEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -509,6 +528,7 @@ export type FinancePaymentCreateManyInput = {
   counterpartyName?: string | null
   reference?: string | null
   notes?: string | null
+  payrollItemId?: string | null
   journalEntryId?: string | null
   createdByUserId?: string | null
   createdAt?: Date | string
@@ -547,10 +567,16 @@ export type FinancePaymentUncheckedUpdateManyInput = {
   counterpartyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payrollItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   journalEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type FinancePaymentNullableScalarRelationFilter = {
+  is?: Prisma.FinancePaymentWhereInput | null
+  isNot?: Prisma.FinancePaymentWhereInput | null
 }
 
 export type FinancePaymentListRelationFilter = {
@@ -561,11 +587,6 @@ export type FinancePaymentListRelationFilter = {
 
 export type FinancePaymentOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type FinancePaymentNullableScalarRelationFilter = {
-  is?: Prisma.FinancePaymentWhereInput | null
-  isNot?: Prisma.FinancePaymentWhereInput | null
 }
 
 export type FinancePaymentCountOrderByAggregateInput = {
@@ -582,6 +603,7 @@ export type FinancePaymentCountOrderByAggregateInput = {
   counterpartyName?: Prisma.SortOrder
   reference?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  payrollItemId?: Prisma.SortOrder
   journalEntryId?: Prisma.SortOrder
   createdByUserId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -607,6 +629,7 @@ export type FinancePaymentMaxOrderByAggregateInput = {
   counterpartyName?: Prisma.SortOrder
   reference?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  payrollItemId?: Prisma.SortOrder
   journalEntryId?: Prisma.SortOrder
   createdByUserId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -627,6 +650,7 @@ export type FinancePaymentMinOrderByAggregateInput = {
   counterpartyName?: Prisma.SortOrder
   reference?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  payrollItemId?: Prisma.SortOrder
   journalEntryId?: Prisma.SortOrder
   createdByUserId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -636,6 +660,38 @@ export type FinancePaymentMinOrderByAggregateInput = {
 export type FinancePaymentSumOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   exchangeRate?: Prisma.SortOrder
+}
+
+export type FinancePaymentCreateNestedOneWithoutPayrollItemInput = {
+  create?: Prisma.XOR<Prisma.FinancePaymentCreateWithoutPayrollItemInput, Prisma.FinancePaymentUncheckedCreateWithoutPayrollItemInput>
+  connectOrCreate?: Prisma.FinancePaymentCreateOrConnectWithoutPayrollItemInput
+  connect?: Prisma.FinancePaymentWhereUniqueInput
+}
+
+export type FinancePaymentUncheckedCreateNestedOneWithoutPayrollItemInput = {
+  create?: Prisma.XOR<Prisma.FinancePaymentCreateWithoutPayrollItemInput, Prisma.FinancePaymentUncheckedCreateWithoutPayrollItemInput>
+  connectOrCreate?: Prisma.FinancePaymentCreateOrConnectWithoutPayrollItemInput
+  connect?: Prisma.FinancePaymentWhereUniqueInput
+}
+
+export type FinancePaymentUpdateOneWithoutPayrollItemNestedInput = {
+  create?: Prisma.XOR<Prisma.FinancePaymentCreateWithoutPayrollItemInput, Prisma.FinancePaymentUncheckedCreateWithoutPayrollItemInput>
+  connectOrCreate?: Prisma.FinancePaymentCreateOrConnectWithoutPayrollItemInput
+  upsert?: Prisma.FinancePaymentUpsertWithoutPayrollItemInput
+  disconnect?: Prisma.FinancePaymentWhereInput | boolean
+  delete?: Prisma.FinancePaymentWhereInput | boolean
+  connect?: Prisma.FinancePaymentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FinancePaymentUpdateToOneWithWhereWithoutPayrollItemInput, Prisma.FinancePaymentUpdateWithoutPayrollItemInput>, Prisma.FinancePaymentUncheckedUpdateWithoutPayrollItemInput>
+}
+
+export type FinancePaymentUncheckedUpdateOneWithoutPayrollItemNestedInput = {
+  create?: Prisma.XOR<Prisma.FinancePaymentCreateWithoutPayrollItemInput, Prisma.FinancePaymentUncheckedCreateWithoutPayrollItemInput>
+  connectOrCreate?: Prisma.FinancePaymentCreateOrConnectWithoutPayrollItemInput
+  upsert?: Prisma.FinancePaymentUpsertWithoutPayrollItemInput
+  disconnect?: Prisma.FinancePaymentWhereInput | boolean
+  delete?: Prisma.FinancePaymentWhereInput | boolean
+  connect?: Prisma.FinancePaymentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FinancePaymentUpdateToOneWithWhereWithoutPayrollItemInput, Prisma.FinancePaymentUpdateWithoutPayrollItemInput>, Prisma.FinancePaymentUncheckedUpdateWithoutPayrollItemInput>
 }
 
 export type FinancePaymentCreateNestedManyWithoutAccountInput = {
@@ -724,6 +780,102 @@ export type EnumFinancePaymentStatusFieldUpdateOperationsInput = {
   set?: $Enums.FinancePaymentStatus
 }
 
+export type FinancePaymentCreateWithoutPayrollItemInput = {
+  id?: string
+  paymentNumber: string
+  direction: $Enums.FinancePaymentDirection
+  method: $Enums.FinancePaymentMethod
+  status?: $Enums.FinancePaymentStatus
+  paymentDate: Date | string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  counterpartyName?: string | null
+  reference?: string | null
+  notes?: string | null
+  createdByUserId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  account: Prisma.FinanceAccountCreateNestedOneWithoutPaymentsInput
+  journalEntry?: Prisma.FinanceJournalEntryCreateNestedOneWithoutPaymentInput
+}
+
+export type FinancePaymentUncheckedCreateWithoutPayrollItemInput = {
+  id?: string
+  paymentNumber: string
+  direction: $Enums.FinancePaymentDirection
+  method: $Enums.FinancePaymentMethod
+  status?: $Enums.FinancePaymentStatus
+  paymentDate: Date | string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  accountId: string
+  counterpartyName?: string | null
+  reference?: string | null
+  notes?: string | null
+  journalEntryId?: string | null
+  createdByUserId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type FinancePaymentCreateOrConnectWithoutPayrollItemInput = {
+  where: Prisma.FinancePaymentWhereUniqueInput
+  create: Prisma.XOR<Prisma.FinancePaymentCreateWithoutPayrollItemInput, Prisma.FinancePaymentUncheckedCreateWithoutPayrollItemInput>
+}
+
+export type FinancePaymentUpsertWithoutPayrollItemInput = {
+  update: Prisma.XOR<Prisma.FinancePaymentUpdateWithoutPayrollItemInput, Prisma.FinancePaymentUncheckedUpdateWithoutPayrollItemInput>
+  create: Prisma.XOR<Prisma.FinancePaymentCreateWithoutPayrollItemInput, Prisma.FinancePaymentUncheckedCreateWithoutPayrollItemInput>
+  where?: Prisma.FinancePaymentWhereInput
+}
+
+export type FinancePaymentUpdateToOneWithWhereWithoutPayrollItemInput = {
+  where?: Prisma.FinancePaymentWhereInput
+  data: Prisma.XOR<Prisma.FinancePaymentUpdateWithoutPayrollItemInput, Prisma.FinancePaymentUncheckedUpdateWithoutPayrollItemInput>
+}
+
+export type FinancePaymentUpdateWithoutPayrollItemInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  direction?: Prisma.EnumFinancePaymentDirectionFieldUpdateOperationsInput | $Enums.FinancePaymentDirection
+  method?: Prisma.EnumFinancePaymentMethodFieldUpdateOperationsInput | $Enums.FinancePaymentMethod
+  status?: Prisma.EnumFinancePaymentStatusFieldUpdateOperationsInput | $Enums.FinancePaymentStatus
+  paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  counterpartyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  account?: Prisma.FinanceAccountUpdateOneRequiredWithoutPaymentsNestedInput
+  journalEntry?: Prisma.FinanceJournalEntryUpdateOneWithoutPaymentNestedInput
+}
+
+export type FinancePaymentUncheckedUpdateWithoutPayrollItemInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  paymentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  direction?: Prisma.EnumFinancePaymentDirectionFieldUpdateOperationsInput | $Enums.FinancePaymentDirection
+  method?: Prisma.EnumFinancePaymentMethodFieldUpdateOperationsInput | $Enums.FinancePaymentMethod
+  status?: Prisma.EnumFinancePaymentStatusFieldUpdateOperationsInput | $Enums.FinancePaymentStatus
+  paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  accountId?: Prisma.StringFieldUpdateOperationsInput | string
+  counterpartyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  journalEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type FinancePaymentCreateWithoutAccountInput = {
   id?: string
   paymentNumber: string
@@ -740,6 +892,7 @@ export type FinancePaymentCreateWithoutAccountInput = {
   createdByUserId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  payrollItem?: Prisma.PayrollItemCreateNestedOneWithoutFinancePaymentInput
   journalEntry?: Prisma.FinanceJournalEntryCreateNestedOneWithoutPaymentInput
 }
 
@@ -756,6 +909,7 @@ export type FinancePaymentUncheckedCreateWithoutAccountInput = {
   counterpartyName?: string | null
   reference?: string | null
   notes?: string | null
+  payrollItemId?: string | null
   journalEntryId?: string | null
   createdByUserId?: string | null
   createdAt?: Date | string
@@ -805,6 +959,7 @@ export type FinancePaymentScalarWhereInput = {
   counterpartyName?: Prisma.StringNullableFilter<"FinancePayment"> | string | null
   reference?: Prisma.StringNullableFilter<"FinancePayment"> | string | null
   notes?: Prisma.StringNullableFilter<"FinancePayment"> | string | null
+  payrollItemId?: Prisma.StringNullableFilter<"FinancePayment"> | string | null
   journalEntryId?: Prisma.StringNullableFilter<"FinancePayment"> | string | null
   createdByUserId?: Prisma.StringNullableFilter<"FinancePayment"> | string | null
   createdAt?: Prisma.DateTimeFilter<"FinancePayment"> | Date | string
@@ -828,6 +983,7 @@ export type FinancePaymentCreateWithoutJournalEntryInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   account: Prisma.FinanceAccountCreateNestedOneWithoutPaymentsInput
+  payrollItem?: Prisma.PayrollItemCreateNestedOneWithoutFinancePaymentInput
 }
 
 export type FinancePaymentUncheckedCreateWithoutJournalEntryInput = {
@@ -844,6 +1000,7 @@ export type FinancePaymentUncheckedCreateWithoutJournalEntryInput = {
   counterpartyName?: string | null
   reference?: string | null
   notes?: string | null
+  payrollItemId?: string | null
   createdByUserId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -882,6 +1039,7 @@ export type FinancePaymentUpdateWithoutJournalEntryInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   account?: Prisma.FinanceAccountUpdateOneRequiredWithoutPaymentsNestedInput
+  payrollItem?: Prisma.PayrollItemUpdateOneWithoutFinancePaymentNestedInput
 }
 
 export type FinancePaymentUncheckedUpdateWithoutJournalEntryInput = {
@@ -898,6 +1056,7 @@ export type FinancePaymentUncheckedUpdateWithoutJournalEntryInput = {
   counterpartyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payrollItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -916,6 +1075,7 @@ export type FinancePaymentCreateManyAccountInput = {
   counterpartyName?: string | null
   reference?: string | null
   notes?: string | null
+  payrollItemId?: string | null
   journalEntryId?: string | null
   createdByUserId?: string | null
   createdAt?: Date | string
@@ -938,6 +1098,7 @@ export type FinancePaymentUpdateWithoutAccountInput = {
   createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payrollItem?: Prisma.PayrollItemUpdateOneWithoutFinancePaymentNestedInput
   journalEntry?: Prisma.FinanceJournalEntryUpdateOneWithoutPaymentNestedInput
 }
 
@@ -954,6 +1115,7 @@ export type FinancePaymentUncheckedUpdateWithoutAccountInput = {
   counterpartyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payrollItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   journalEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -973,6 +1135,7 @@ export type FinancePaymentUncheckedUpdateManyWithoutAccountInput = {
   counterpartyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  payrollItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   journalEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -995,11 +1158,13 @@ export type FinancePaymentSelect<ExtArgs extends runtime.Types.Extensions.Intern
   counterpartyName?: boolean
   reference?: boolean
   notes?: boolean
+  payrollItemId?: boolean
   journalEntryId?: boolean
   createdByUserId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   account?: boolean | Prisma.FinanceAccountDefaultArgs<ExtArgs>
+  payrollItem?: boolean | Prisma.FinancePayment$payrollItemArgs<ExtArgs>
   journalEntry?: boolean | Prisma.FinancePayment$journalEntryArgs<ExtArgs>
 }, ExtArgs["result"]["financePayment"]>
 
@@ -1017,11 +1182,13 @@ export type FinancePaymentSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   counterpartyName?: boolean
   reference?: boolean
   notes?: boolean
+  payrollItemId?: boolean
   journalEntryId?: boolean
   createdByUserId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   account?: boolean | Prisma.FinanceAccountDefaultArgs<ExtArgs>
+  payrollItem?: boolean | Prisma.FinancePayment$payrollItemArgs<ExtArgs>
   journalEntry?: boolean | Prisma.FinancePayment$journalEntryArgs<ExtArgs>
 }, ExtArgs["result"]["financePayment"]>
 
@@ -1039,11 +1206,13 @@ export type FinancePaymentSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   counterpartyName?: boolean
   reference?: boolean
   notes?: boolean
+  payrollItemId?: boolean
   journalEntryId?: boolean
   createdByUserId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   account?: boolean | Prisma.FinanceAccountDefaultArgs<ExtArgs>
+  payrollItem?: boolean | Prisma.FinancePayment$payrollItemArgs<ExtArgs>
   journalEntry?: boolean | Prisma.FinancePayment$journalEntryArgs<ExtArgs>
 }, ExtArgs["result"]["financePayment"]>
 
@@ -1061,23 +1230,27 @@ export type FinancePaymentSelectScalar = {
   counterpartyName?: boolean
   reference?: boolean
   notes?: boolean
+  payrollItemId?: boolean
   journalEntryId?: boolean
   createdByUserId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type FinancePaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "paymentNumber" | "direction" | "method" | "status" | "paymentDate" | "amount" | "currency" | "exchangeRate" | "accountId" | "counterpartyName" | "reference" | "notes" | "journalEntryId" | "createdByUserId" | "createdAt" | "updatedAt", ExtArgs["result"]["financePayment"]>
+export type FinancePaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "paymentNumber" | "direction" | "method" | "status" | "paymentDate" | "amount" | "currency" | "exchangeRate" | "accountId" | "counterpartyName" | "reference" | "notes" | "payrollItemId" | "journalEntryId" | "createdByUserId" | "createdAt" | "updatedAt", ExtArgs["result"]["financePayment"]>
 export type FinancePaymentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   account?: boolean | Prisma.FinanceAccountDefaultArgs<ExtArgs>
+  payrollItem?: boolean | Prisma.FinancePayment$payrollItemArgs<ExtArgs>
   journalEntry?: boolean | Prisma.FinancePayment$journalEntryArgs<ExtArgs>
 }
 export type FinancePaymentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   account?: boolean | Prisma.FinanceAccountDefaultArgs<ExtArgs>
+  payrollItem?: boolean | Prisma.FinancePayment$payrollItemArgs<ExtArgs>
   journalEntry?: boolean | Prisma.FinancePayment$journalEntryArgs<ExtArgs>
 }
 export type FinancePaymentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   account?: boolean | Prisma.FinanceAccountDefaultArgs<ExtArgs>
+  payrollItem?: boolean | Prisma.FinancePayment$payrollItemArgs<ExtArgs>
   journalEntry?: boolean | Prisma.FinancePayment$journalEntryArgs<ExtArgs>
 }
 
@@ -1085,6 +1258,7 @@ export type $FinancePaymentPayload<ExtArgs extends runtime.Types.Extensions.Inte
   name: "FinancePayment"
   objects: {
     account: Prisma.$FinanceAccountPayload<ExtArgs>
+    payrollItem: Prisma.$PayrollItemPayload<ExtArgs> | null
     journalEntry: Prisma.$FinanceJournalEntryPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1101,6 +1275,7 @@ export type $FinancePaymentPayload<ExtArgs extends runtime.Types.Extensions.Inte
     counterpartyName: string | null
     reference: string | null
     notes: string | null
+    payrollItemId: string | null
     journalEntryId: string | null
     createdByUserId: string | null
     createdAt: Date
@@ -1500,6 +1675,7 @@ readonly fields: FinancePaymentFieldRefs;
 export interface Prisma__FinancePaymentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   account<T extends Prisma.FinanceAccountDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceAccountDefaultArgs<ExtArgs>>): Prisma.Prisma__FinanceAccountClient<runtime.Types.Result.GetResult<Prisma.$FinanceAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  payrollItem<T extends Prisma.FinancePayment$payrollItemArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinancePayment$payrollItemArgs<ExtArgs>>): Prisma.Prisma__PayrollItemClient<runtime.Types.Result.GetResult<Prisma.$PayrollItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   journalEntry<T extends Prisma.FinancePayment$journalEntryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinancePayment$journalEntryArgs<ExtArgs>>): Prisma.Prisma__FinanceJournalEntryClient<runtime.Types.Result.GetResult<Prisma.$FinanceJournalEntryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1543,6 +1719,7 @@ export interface FinancePaymentFieldRefs {
   readonly counterpartyName: Prisma.FieldRef<"FinancePayment", 'String'>
   readonly reference: Prisma.FieldRef<"FinancePayment", 'String'>
   readonly notes: Prisma.FieldRef<"FinancePayment", 'String'>
+  readonly payrollItemId: Prisma.FieldRef<"FinancePayment", 'String'>
   readonly journalEntryId: Prisma.FieldRef<"FinancePayment", 'String'>
   readonly createdByUserId: Prisma.FieldRef<"FinancePayment", 'String'>
   readonly createdAt: Prisma.FieldRef<"FinancePayment", 'DateTime'>
@@ -1945,6 +2122,25 @@ export type FinancePaymentDeleteManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many FinancePayments to delete.
    */
   limit?: number
+}
+
+/**
+ * FinancePayment.payrollItem
+ */
+export type FinancePayment$payrollItemArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayrollItem
+   */
+  select?: Prisma.PayrollItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayrollItem
+   */
+  omit?: Prisma.PayrollItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayrollItemInclude<ExtArgs> | null
+  where?: Prisma.PayrollItemWhereInput
 }
 
 /**

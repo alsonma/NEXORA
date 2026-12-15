@@ -44,8 +44,11 @@ export const createFinanceFiscalYear = async (
   return tenantDB.$transaction(async tx => {
     // Serialize fiscal-year creation within this tenant database.
     await tx.$queryRaw`
-      SELECT pg_advisory_xact_lock(20261213, 1)
-    `;
+  SELECT 1 AS locked
+  FROM (
+    SELECT pg_advisory_xact_lock(20261213, 1)
+  ) AS lock_result
+`;
 
     const overlappingYear = await tx.financeFiscalYear.findFirst({
       where: {

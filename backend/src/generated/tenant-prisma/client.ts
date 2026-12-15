@@ -231,3 +231,8 @@ export type FinanceTaxCode = Prisma.FinanceTaxCodeModel
  * 
  */
 export type FinancePayment = Prisma.FinancePaymentModel
+/**
+ * Model PayrollAccountMapping
+ * 
+ */
+export type PayrollAccountMapping = Prisma.PayrollAccountMappingModel

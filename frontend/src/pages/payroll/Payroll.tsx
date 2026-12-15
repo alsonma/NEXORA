@@ -12,8 +12,13 @@ import {
   Users,
   CalendarDays,
   RefreshCw,
+  CreditCard,
 } from "lucide-react";
 import api from "../../services/api.ts";
+import {
+  getFinanceAccounts,
+  type FinanceAccount,
+} from "../../services/financeService.ts";
 import "./Payroll.css";
 
 type PayrollRunStatus =
@@ -24,6 +29,14 @@ type PayrollRunStatus =
 
 type PaymentStatus = "PAID" | "PENDING";
 type PayrollStatus = "PAID" | "PENDING" | "PROCESSING";
+
+type PaymentMethod =
+  | "CASH"
+  | "BANK_TRANSFER"
+  | "CARD"
+  | "CHEQUE"
+  | "UPI"
+  | "OTHER";
 
 interface PayrollItem {
   id: string;
@@ -90,6 +103,15 @@ const getMonthName = (month: number) =>
     month: "long",
   });
 
+const getLocalDate = () => {
+  const date = new Date();
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+};
+
 function Payroll() {
   const navigate = useNavigate();
 
@@ -100,8 +122,27 @@ function Payroll() {
 
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
+
   const [selectedRecord, setSelectedRecord] =
     useState<PayrollRecord | null>(null);
+
+  // Disbursement state
+  const [paymentRecord, setPaymentRecord] =
+    useState<PayrollRecord | null>(null);
+
+  const [paymentAccounts, setPaymentAccounts] =
+    useState<FinanceAccount[]>([]);
+
+  const [accountId, setAccountId] = useState("");
+  const [paymentMethod, setPaymentMethod] =
+    useState<PaymentMethod>("BANK_TRANSFER");
+
+  const [paymentDate, setPaymentDate] = useState(getLocalDate);
+  const [paymentNotes, setPaymentNotes] = useState("");
+
+  const [loadingAccounts, setLoadingAccounts] = useState(false);
+  const [submittingPayment, setSubmittingPayment] = useState(false);
+  const [paymentError, setPaymentError] = useState("");
 
   const fetchPayroll = async () => {
     try {
@@ -204,6 +245,93 @@ function Payroll() {
 
   const latestRun = runs[0];
 
+  const openDisbursement = async (record: PayrollRecord) => {
+    setPaymentRecord(record);
+    setPaymentError("");
+    setAccountId("");
+    setPaymentMethod("BANK_TRANSFER");
+    setPaymentDate(getLocalDate());
+    setPaymentNotes("");
+    setPaymentAccounts([]);
+
+    try {
+      setLoadingAccounts(true);
+
+      const accounts = await getFinanceAccounts({
+        accountType: "ASSET",
+        status: "ACTIVE",
+      });
+
+      const eligibleAccounts = accounts.filter(
+        (account) =>
+          account.status === "ACTIVE" &&
+          account.accountType === "ASSET" &&
+          (account.accountCategory === "CASH" ||
+            account.accountCategory === "BANK")
+      );
+
+      setPaymentAccounts(eligibleAccounts);
+
+      if (eligibleAccounts.length === 0) {
+        setPaymentError(
+          "No active Cash or Bank accounts are available. Create one in Chart of Accounts first."
+        );
+      }
+    } catch (err: any) {
+      setPaymentError(
+        err.response?.data?.message ||
+          "Unable to load Cash and Bank accounts."
+      );
+    } finally {
+      setLoadingAccounts(false);
+    }
+  };
+
+  const closeDisbursement = () => {
+    if (submittingPayment) return;
+
+    setPaymentRecord(null);
+    setPaymentError("");
+  };
+
+  const handleDisbursement = async () => {
+    if (!paymentRecord) return;
+
+    if (!accountId) {
+      setPaymentError("Please select a Cash or Bank account.");
+      return;
+    }
+
+    if (!paymentDate) {
+      setPaymentError("Please select a payment date.");
+      return;
+    }
+
+    try {
+      setSubmittingPayment(true);
+      setPaymentError("");
+
+      await api.post("/payroll/items/disburse", {
+        payrollItemId: paymentRecord.id,
+        accountId,
+        method: paymentMethod,
+        paymentDate,
+        notes: paymentNotes.trim() || undefined,
+      });
+
+      setPaymentRecord(null);
+
+      await fetchPayroll();
+    } catch (err: any) {
+      setPaymentError(
+        err.response?.data?.message ||
+          "Unable to complete payroll disbursement."
+      );
+    } finally {
+      setSubmittingPayment(false);
+    }
+  };
+
   return (
     <div className="payroll-page">
       <div className="payroll-header">
@@ -259,6 +387,13 @@ function Payroll() {
           onClick={() => navigate("/payroll/payslips")}
         >
           Payslips
+        </button>
+
+        <button
+          className="payroll-account-mapping-btn"
+          onClick={() => navigate("/payroll/account-mapping")}
+        >
+          Account Mapping
         </button>
       </div>
 
@@ -434,13 +569,27 @@ function Payroll() {
                       </td>
 
                       <td>
-                        <button
-                          className="payroll-view-button"
-                          onClick={() => setSelectedRecord(record)}
-                          title="View Payslip"
-                        >
-                          <Eye size={17} />
-                        </button>
+                        <div className="payroll-record-actions">
+                          <button
+                            className="payroll-view-button"
+                            onClick={() => setSelectedRecord(record)}
+                            title="View Payslip"
+                          >
+                            <Eye size={17} />
+                          </button>
+
+                          {record.runStatus === "PROCESSED" &&
+                            record.status === "PENDING" && (
+                              <button
+                                className="payroll-disburse-button"
+                                onClick={() => void openDisbursement(record)}
+                                title="Pay Salary"
+                              >
+                                <CreditCard size={16} />
+                                Pay
+                              </button>
+                            )}
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -465,6 +614,7 @@ function Payroll() {
         </div>
       </div>
 
+      {/* Payslip modal */}
       {selectedRecord && (
         <div
           className="payroll-modal-overlay"
@@ -558,6 +708,148 @@ function Payroll() {
             >
               Close Payslip
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* Salary disbursement modal */}
+      {paymentRecord && (
+        <div
+          className="payroll-modal-overlay"
+          onClick={closeDisbursement}
+        >
+          <div
+            className="payroll-modal payroll-disbursement-modal"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="payroll-modal-header">
+              <div>
+                <h2>Disburse Salary</h2>
+                <p>
+                  {paymentRecord.month} {paymentRecord.year}
+                </p>
+              </div>
+
+              <button
+                className="modal-close-button"
+                onClick={closeDisbursement}
+                disabled={submittingPayment}
+              >
+                <span>×</span>
+              </button>
+            </div>
+
+            <div className="disbursement-employee">
+              <strong>{paymentRecord.employeeName}</strong>
+              <span>{paymentRecord.employeeId}</span>
+              <strong className="disbursement-amount">
+                {formatCurrency(paymentRecord.netSalary)}
+              </strong>
+            </div>
+
+            {paymentError && (
+              <div className="payroll-notice">
+                {paymentError}
+              </div>
+            )}
+
+            <div className="disbursement-form">
+              <label htmlFor="disbursement-account">
+                Payment Account
+              </label>
+
+              <select
+                id="disbursement-account"
+                value={accountId}
+                onChange={(event) => setAccountId(event.target.value)}
+                disabled={loadingAccounts || submittingPayment}
+              >
+                <option value="">
+                  {loadingAccounts
+                    ? "Loading accounts..."
+                    : "Select Cash / Bank Account"}
+                </option>
+
+                {paymentAccounts.map((account) => (
+                  <option key={account.id} value={account.id}>
+                    {account.code} - {account.name} (
+                    {account.accountCategory})
+                  </option>
+                ))}
+              </select>
+
+              <label htmlFor="disbursement-method">
+                Payment Method
+              </label>
+
+              <select
+                id="disbursement-method"
+                value={paymentMethod}
+                onChange={(event) =>
+                  setPaymentMethod(event.target.value as PaymentMethod)
+                }
+                disabled={submittingPayment}
+              >
+                <option value="BANK_TRANSFER">Bank Transfer</option>
+                <option value="CASH">Cash</option>
+                <option value="UPI">UPI</option>
+                <option value="CARD">Card</option>
+                <option value="CHEQUE">Cheque</option>
+                <option value="OTHER">Other</option>
+              </select>
+
+              <label htmlFor="disbursement-date">
+                Payment Date
+              </label>
+
+              <input
+                id="disbursement-date"
+                type="date"
+                value={paymentDate}
+                onChange={(event) => setPaymentDate(event.target.value)}
+                disabled={submittingPayment}
+              />
+
+              <label htmlFor="disbursement-notes">
+                Notes (Optional)
+              </label>
+
+              <textarea
+                id="disbursement-notes"
+                value={paymentNotes}
+                onChange={(event) => setPaymentNotes(event.target.value)}
+                placeholder="Enter payment reference or notes..."
+                rows={3}
+                disabled={submittingPayment}
+              />
+            </div>
+
+            <div className="disbursement-actions">
+              <button
+                type="button"
+                className="payslip-close-button"
+                onClick={closeDisbursement}
+                disabled={submittingPayment}
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                className="payroll-disburse-button"
+                onClick={() => void handleDisbursement()}
+                disabled={
+                  submittingPayment ||
+                  loadingAccounts ||
+                  !accountId ||
+                  paymentAccounts.length === 0
+                }
+              >
+                {submittingPayment
+                  ? "Processing..."
+                  : "Confirm Salary Payment"}
+              </button>
+            </div>
           </div>
         </div>
       )}

@@ -1,0 +1,361 @@
+
+.finance-fiscal-page {
+  padding: 24px;
+  color: #e5e7eb;
+}
+
+.finance-fiscal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.finance-fiscal-header h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #f9fafb;
+}
+
+.finance-fiscal-header p {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.finance-fiscal-header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.finance-fiscal-refresh,
+.finance-fiscal-create,
+.finance-fiscal-save,
+.finance-fiscal-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.finance-fiscal-refresh {
+  background: #1f2937;
+  color: #d1d5db;
+  border: 1px solid #374151;
+}
+
+.finance-fiscal-refresh:hover {
+  background: #374151;
+}
+
+.finance-fiscal-create,
+.finance-fiscal-save {
+  background: #2563eb;
+  color: #fff;
+  border: 1px solid #2563eb;
+}
+
+.finance-fiscal-create:hover,
+.finance-fiscal-save:hover {
+  background: #1d4ed8;
+}
+
+.finance-fiscal-refresh:disabled,
+.finance-fiscal-save:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.finance-fiscal-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.finance-fiscal-stat-card {
+  padding: 22px;
+  background: #111827;
+  border: 1px solid #263244;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.finance-fiscal-stat-card span {
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.finance-fiscal-stat-card strong {
+  color: #f9fafb;
+  font-size: 28px;
+}
+
+.finance-fiscal-table-container {
+  overflow-x: auto;
+  background: #111827;
+  border: 1px solid #263244;
+  border-radius: 12px;
+}
+
+.finance-fiscal-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.finance-fiscal-table th,
+.finance-fiscal-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid #263244;
+  font-size: 14px;
+}
+
+.finance-fiscal-table th {
+  background: #172033;
+  color: #9ca3af;
+  font-weight: 600;
+}
+
+.finance-fiscal-table td {
+  color: #d1d5db;
+}
+
+.finance-fiscal-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.finance-fiscal-table tbody tr:hover {
+  background: #172033;
+}
+
+.finance-fiscal-table td strong {
+  color: #f9fafb;
+}
+
+.finance-fiscal-status {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.finance-fiscal-status.open {
+  background: #064e3b;
+  color: #6ee7b7;
+}
+
+.finance-fiscal-status.closed {
+  background: #374151;
+  color: #d1d5db;
+}
+
+.finance-fiscal-empty {
+  height: 180px;
+  text-align: center !important;
+  color: #9ca3af !important;
+}
+
+.finance-fiscal-empty svg {
+  display: block;
+  margin: 0 auto 10px;
+  color: #6b7280;
+}
+
+.finance-fiscal-empty strong,
+.finance-fiscal-empty span {
+  display: block;
+  margin-top: 8px;
+}
+
+.finance-fiscal-error {
+  padding: 12px 15px;
+  margin-bottom: 16px;
+  border: 1px solid #7f1d1d;
+  border-radius: 8px;
+  background: #450a0a;
+  color: #fecaca;
+  font-size: 14px;
+}
+
+.finance-fiscal-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.finance-fiscal-modal {
+  width: 100%;
+  max-width: 580px;
+  background: #111827;
+  border: 1px solid #374151;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.finance-fiscal-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 22px 24px;
+  border-bottom: 1px solid #263244;
+}
+
+.finance-fiscal-modal-header h2 {
+  margin: 0 0 7px;
+  color: #f9fafb;
+  font-size: 20px;
+}
+
+.finance-fiscal-modal-header p {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.finance-fiscal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #9ca3af;
+  cursor: pointer;
+}
+
+.finance-fiscal-close:hover {
+  background: #374151;
+  color: #fff;
+}
+
+.finance-fiscal-modal-body {
+  padding: 24px;
+}
+
+.finance-fiscal-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.finance-fiscal-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.finance-fiscal-form-group label {
+  color: #d1d5db;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.finance-fiscal-form-group input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 13px;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  outline: none;
+  background: #1f2937;
+  color: #f9fafb;
+  font-size: 14px;
+}
+
+.finance-fiscal-form-group input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+}
+
+.finance-fiscal-form-group input::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+.finance-fiscal-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 18px 24px;
+  border-top: 1px solid #263244;
+}
+
+.finance-fiscal-cancel {
+  background: #1f2937;
+  color: #d1d5db;
+  border: 1px solid #374151;
+}
+
+.finance-fiscal-cancel:hover {
+  background: #374151;
+}
+
+.finance-fiscal-save:disabled,
+.finance-fiscal-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .finance-fiscal-page {
+    padding: 16px;
+  }
+
+  .finance-fiscal-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .finance-fiscal-header-actions {
+    width: 100%;
+  }
+
+  .finance-fiscal-header-actions button {
+    flex: 1;
+  }
+
+  .finance-fiscal-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .finance-fiscal-form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .finance-fiscal-modal-header,
+  .finance-fiscal-modal-body,
+  .finance-fiscal-modal-footer {
+    padding: 16px;
+  }
+
+  .finance-fiscal-modal-footer {
+    flex-direction: column-reverse;
+  }
+
+  .finance-fiscal-modal-footer button {
+    width: 100%;
+  }
+}

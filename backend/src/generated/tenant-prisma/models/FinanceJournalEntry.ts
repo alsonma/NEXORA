@@ -309,6 +309,7 @@ export type FinanceJournalEntryWhereInput = {
   reversedFrom?: Prisma.XOR<Prisma.FinanceJournalEntryNullableScalarRelationFilter, Prisma.FinanceJournalEntryWhereInput> | null
   reversalEntry?: Prisma.XOR<Prisma.FinanceJournalEntryNullableScalarRelationFilter, Prisma.FinanceJournalEntryWhereInput> | null
   payment?: Prisma.XOR<Prisma.FinancePaymentNullableScalarRelationFilter, Prisma.FinancePaymentWhereInput> | null
+  payrollRun?: Prisma.XOR<Prisma.PayrollRunNullableScalarRelationFilter, Prisma.PayrollRunWhereInput> | null
 }
 
 export type FinanceJournalEntryOrderByWithRelationInput = {
@@ -333,6 +334,7 @@ export type FinanceJournalEntryOrderByWithRelationInput = {
   reversedFrom?: Prisma.FinanceJournalEntryOrderByWithRelationInput
   reversalEntry?: Prisma.FinanceJournalEntryOrderByWithRelationInput
   payment?: Prisma.FinancePaymentOrderByWithRelationInput
+  payrollRun?: Prisma.PayrollRunOrderByWithRelationInput
 }
 
 export type FinanceJournalEntryWhereUniqueInput = Prisma.AtLeast<{
@@ -360,6 +362,7 @@ export type FinanceJournalEntryWhereUniqueInput = Prisma.AtLeast<{
   reversedFrom?: Prisma.XOR<Prisma.FinanceJournalEntryNullableScalarRelationFilter, Prisma.FinanceJournalEntryWhereInput> | null
   reversalEntry?: Prisma.XOR<Prisma.FinanceJournalEntryNullableScalarRelationFilter, Prisma.FinanceJournalEntryWhereInput> | null
   payment?: Prisma.XOR<Prisma.FinancePaymentNullableScalarRelationFilter, Prisma.FinancePaymentWhereInput> | null
+  payrollRun?: Prisma.XOR<Prisma.PayrollRunNullableScalarRelationFilter, Prisma.PayrollRunWhereInput> | null
 }, "id" | "entryNumber" | "reversedFromId">
 
 export type FinanceJournalEntryOrderByWithAggregationInput = {
@@ -428,6 +431,7 @@ export type FinanceJournalEntryCreateInput = {
   reversedFrom?: Prisma.FinanceJournalEntryCreateNestedOneWithoutReversalEntryInput
   reversalEntry?: Prisma.FinanceJournalEntryCreateNestedOneWithoutReversedFromInput
   payment?: Prisma.FinancePaymentCreateNestedOneWithoutJournalEntryInput
+  payrollRun?: Prisma.PayrollRunCreateNestedOneWithoutFinanceJournalEntryInput
 }
 
 export type FinanceJournalEntryUncheckedCreateInput = {
@@ -450,6 +454,7 @@ export type FinanceJournalEntryUncheckedCreateInput = {
   lines?: Prisma.FinanceJournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
   reversalEntry?: Prisma.FinanceJournalEntryUncheckedCreateNestedOneWithoutReversedFromInput
   payment?: Prisma.FinancePaymentUncheckedCreateNestedOneWithoutJournalEntryInput
+  payrollRun?: Prisma.PayrollRunUncheckedCreateNestedOneWithoutFinanceJournalEntryInput
 }
 
 export type FinanceJournalEntryUpdateInput = {
@@ -472,6 +477,7 @@ export type FinanceJournalEntryUpdateInput = {
   reversedFrom?: Prisma.FinanceJournalEntryUpdateOneWithoutReversalEntryNestedInput
   reversalEntry?: Prisma.FinanceJournalEntryUpdateOneWithoutReversedFromNestedInput
   payment?: Prisma.FinancePaymentUpdateOneWithoutJournalEntryNestedInput
+  payrollRun?: Prisma.PayrollRunUpdateOneWithoutFinanceJournalEntryNestedInput
 }
 
 export type FinanceJournalEntryUncheckedUpdateInput = {
@@ -494,6 +500,7 @@ export type FinanceJournalEntryUncheckedUpdateInput = {
   lines?: Prisma.FinanceJournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
   reversalEntry?: Prisma.FinanceJournalEntryUncheckedUpdateOneWithoutReversedFromNestedInput
   payment?: Prisma.FinancePaymentUncheckedUpdateOneWithoutJournalEntryNestedInput
+  payrollRun?: Prisma.PayrollRunUncheckedUpdateOneWithoutFinanceJournalEntryNestedInput
 }
 
 export type FinanceJournalEntryCreateManyInput = {
@@ -551,6 +558,11 @@ export type FinanceJournalEntryUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type FinanceJournalEntryNullableScalarRelationFilter = {
+  is?: Prisma.FinanceJournalEntryWhereInput | null
+  isNot?: Prisma.FinanceJournalEntryWhereInput | null
+}
+
 export type FinanceJournalEntryListRelationFilter = {
   every?: Prisma.FinanceJournalEntryWhereInput
   some?: Prisma.FinanceJournalEntryWhereInput
@@ -559,11 +571,6 @@ export type FinanceJournalEntryListRelationFilter = {
 
 export type FinanceJournalEntryOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type FinanceJournalEntryNullableScalarRelationFilter = {
-  is?: Prisma.FinanceJournalEntryWhereInput | null
-  isNot?: Prisma.FinanceJournalEntryWhereInput | null
 }
 
 export type FinanceJournalEntryCountOrderByAggregateInput = {
@@ -634,6 +641,22 @@ export type FinanceJournalEntrySumOrderByAggregateInput = {
 export type FinanceJournalEntryScalarRelationFilter = {
   is?: Prisma.FinanceJournalEntryWhereInput
   isNot?: Prisma.FinanceJournalEntryWhereInput
+}
+
+export type FinanceJournalEntryCreateNestedOneWithoutPayrollRunInput = {
+  create?: Prisma.XOR<Prisma.FinanceJournalEntryCreateWithoutPayrollRunInput, Prisma.FinanceJournalEntryUncheckedCreateWithoutPayrollRunInput>
+  connectOrCreate?: Prisma.FinanceJournalEntryCreateOrConnectWithoutPayrollRunInput
+  connect?: Prisma.FinanceJournalEntryWhereUniqueInput
+}
+
+export type FinanceJournalEntryUpdateOneWithoutPayrollRunNestedInput = {
+  create?: Prisma.XOR<Prisma.FinanceJournalEntryCreateWithoutPayrollRunInput, Prisma.FinanceJournalEntryUncheckedCreateWithoutPayrollRunInput>
+  connectOrCreate?: Prisma.FinanceJournalEntryCreateOrConnectWithoutPayrollRunInput
+  upsert?: Prisma.FinanceJournalEntryUpsertWithoutPayrollRunInput
+  disconnect?: Prisma.FinanceJournalEntryWhereInput | boolean
+  delete?: Prisma.FinanceJournalEntryWhereInput | boolean
+  connect?: Prisma.FinanceJournalEntryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FinanceJournalEntryUpdateToOneWithWhereWithoutPayrollRunInput, Prisma.FinanceJournalEntryUpdateWithoutPayrollRunInput>, Prisma.FinanceJournalEntryUncheckedUpdateWithoutPayrollRunInput>
 }
 
 export type FinanceJournalEntryCreateNestedManyWithoutFiscalYearInput = {
@@ -760,6 +783,110 @@ export type FinanceJournalEntryUpdateOneWithoutPaymentNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.FinanceJournalEntryUpdateToOneWithWhereWithoutPaymentInput, Prisma.FinanceJournalEntryUpdateWithoutPaymentInput>, Prisma.FinanceJournalEntryUncheckedUpdateWithoutPaymentInput>
 }
 
+export type FinanceJournalEntryCreateWithoutPayrollRunInput = {
+  id?: string
+  entryNumber: string
+  entryDate: Date | string
+  description?: string | null
+  reference?: string | null
+  currency?: string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrency?: string
+  status?: $Enums.FinanceJournalStatus
+  createdByUserId?: string | null
+  postedByUserId?: string | null
+  postedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  fiscalYear: Prisma.FinanceFiscalYearCreateNestedOneWithoutJournalEntriesInput
+  lines?: Prisma.FinanceJournalLineCreateNestedManyWithoutJournalEntryInput
+  reversedFrom?: Prisma.FinanceJournalEntryCreateNestedOneWithoutReversalEntryInput
+  reversalEntry?: Prisma.FinanceJournalEntryCreateNestedOneWithoutReversedFromInput
+  payment?: Prisma.FinancePaymentCreateNestedOneWithoutJournalEntryInput
+}
+
+export type FinanceJournalEntryUncheckedCreateWithoutPayrollRunInput = {
+  id?: string
+  entryNumber: string
+  entryDate: Date | string
+  description?: string | null
+  reference?: string | null
+  currency?: string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrency?: string
+  status?: $Enums.FinanceJournalStatus
+  fiscalYearId: string
+  createdByUserId?: string | null
+  postedByUserId?: string | null
+  postedAt?: Date | string | null
+  reversedFromId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.FinanceJournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
+  reversalEntry?: Prisma.FinanceJournalEntryUncheckedCreateNestedOneWithoutReversedFromInput
+  payment?: Prisma.FinancePaymentUncheckedCreateNestedOneWithoutJournalEntryInput
+}
+
+export type FinanceJournalEntryCreateOrConnectWithoutPayrollRunInput = {
+  where: Prisma.FinanceJournalEntryWhereUniqueInput
+  create: Prisma.XOR<Prisma.FinanceJournalEntryCreateWithoutPayrollRunInput, Prisma.FinanceJournalEntryUncheckedCreateWithoutPayrollRunInput>
+}
+
+export type FinanceJournalEntryUpsertWithoutPayrollRunInput = {
+  update: Prisma.XOR<Prisma.FinanceJournalEntryUpdateWithoutPayrollRunInput, Prisma.FinanceJournalEntryUncheckedUpdateWithoutPayrollRunInput>
+  create: Prisma.XOR<Prisma.FinanceJournalEntryCreateWithoutPayrollRunInput, Prisma.FinanceJournalEntryUncheckedCreateWithoutPayrollRunInput>
+  where?: Prisma.FinanceJournalEntryWhereInput
+}
+
+export type FinanceJournalEntryUpdateToOneWithWhereWithoutPayrollRunInput = {
+  where?: Prisma.FinanceJournalEntryWhereInput
+  data: Prisma.XOR<Prisma.FinanceJournalEntryUpdateWithoutPayrollRunInput, Prisma.FinanceJournalEntryUncheckedUpdateWithoutPayrollRunInput>
+}
+
+export type FinanceJournalEntryUpdateWithoutPayrollRunInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  entryNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumFinanceJournalStatusFieldUpdateOperationsInput | $Enums.FinanceJournalStatus
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fiscalYear?: Prisma.FinanceFiscalYearUpdateOneRequiredWithoutJournalEntriesNestedInput
+  lines?: Prisma.FinanceJournalLineUpdateManyWithoutJournalEntryNestedInput
+  reversedFrom?: Prisma.FinanceJournalEntryUpdateOneWithoutReversalEntryNestedInput
+  reversalEntry?: Prisma.FinanceJournalEntryUpdateOneWithoutReversedFromNestedInput
+  payment?: Prisma.FinancePaymentUpdateOneWithoutJournalEntryNestedInput
+}
+
+export type FinanceJournalEntryUncheckedUpdateWithoutPayrollRunInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  entryNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumFinanceJournalStatusFieldUpdateOperationsInput | $Enums.FinanceJournalStatus
+  fiscalYearId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reversedFromId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.FinanceJournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
+  reversalEntry?: Prisma.FinanceJournalEntryUncheckedUpdateOneWithoutReversedFromNestedInput
+  payment?: Prisma.FinancePaymentUncheckedUpdateOneWithoutJournalEntryNestedInput
+}
+
 export type FinanceJournalEntryCreateWithoutFiscalYearInput = {
   id?: string
   entryNumber: string
@@ -779,6 +906,7 @@ export type FinanceJournalEntryCreateWithoutFiscalYearInput = {
   reversedFrom?: Prisma.FinanceJournalEntryCreateNestedOneWithoutReversalEntryInput
   reversalEntry?: Prisma.FinanceJournalEntryCreateNestedOneWithoutReversedFromInput
   payment?: Prisma.FinancePaymentCreateNestedOneWithoutJournalEntryInput
+  payrollRun?: Prisma.PayrollRunCreateNestedOneWithoutFinanceJournalEntryInput
 }
 
 export type FinanceJournalEntryUncheckedCreateWithoutFiscalYearInput = {
@@ -800,6 +928,7 @@ export type FinanceJournalEntryUncheckedCreateWithoutFiscalYearInput = {
   lines?: Prisma.FinanceJournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
   reversalEntry?: Prisma.FinanceJournalEntryUncheckedCreateNestedOneWithoutReversedFromInput
   payment?: Prisma.FinancePaymentUncheckedCreateNestedOneWithoutJournalEntryInput
+  payrollRun?: Prisma.PayrollRunUncheckedCreateNestedOneWithoutFinanceJournalEntryInput
 }
 
 export type FinanceJournalEntryCreateOrConnectWithoutFiscalYearInput = {
@@ -869,6 +998,7 @@ export type FinanceJournalEntryCreateWithoutReversalEntryInput = {
   lines?: Prisma.FinanceJournalLineCreateNestedManyWithoutJournalEntryInput
   reversedFrom?: Prisma.FinanceJournalEntryCreateNestedOneWithoutReversalEntryInput
   payment?: Prisma.FinancePaymentCreateNestedOneWithoutJournalEntryInput
+  payrollRun?: Prisma.PayrollRunCreateNestedOneWithoutFinanceJournalEntryInput
 }
 
 export type FinanceJournalEntryUncheckedCreateWithoutReversalEntryInput = {
@@ -890,6 +1020,7 @@ export type FinanceJournalEntryUncheckedCreateWithoutReversalEntryInput = {
   updatedAt?: Date | string
   lines?: Prisma.FinanceJournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
   payment?: Prisma.FinancePaymentUncheckedCreateNestedOneWithoutJournalEntryInput
+  payrollRun?: Prisma.PayrollRunUncheckedCreateNestedOneWithoutFinanceJournalEntryInput
 }
 
 export type FinanceJournalEntryCreateOrConnectWithoutReversalEntryInput = {
@@ -916,6 +1047,7 @@ export type FinanceJournalEntryCreateWithoutReversedFromInput = {
   lines?: Prisma.FinanceJournalLineCreateNestedManyWithoutJournalEntryInput
   reversalEntry?: Prisma.FinanceJournalEntryCreateNestedOneWithoutReversedFromInput
   payment?: Prisma.FinancePaymentCreateNestedOneWithoutJournalEntryInput
+  payrollRun?: Prisma.PayrollRunCreateNestedOneWithoutFinanceJournalEntryInput
 }
 
 export type FinanceJournalEntryUncheckedCreateWithoutReversedFromInput = {
@@ -937,6 +1069,7 @@ export type FinanceJournalEntryUncheckedCreateWithoutReversedFromInput = {
   lines?: Prisma.FinanceJournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
   reversalEntry?: Prisma.FinanceJournalEntryUncheckedCreateNestedOneWithoutReversedFromInput
   payment?: Prisma.FinancePaymentUncheckedCreateNestedOneWithoutJournalEntryInput
+  payrollRun?: Prisma.PayrollRunUncheckedCreateNestedOneWithoutFinanceJournalEntryInput
 }
 
 export type FinanceJournalEntryCreateOrConnectWithoutReversedFromInput = {
@@ -974,6 +1107,7 @@ export type FinanceJournalEntryUpdateWithoutReversalEntryInput = {
   lines?: Prisma.FinanceJournalLineUpdateManyWithoutJournalEntryNestedInput
   reversedFrom?: Prisma.FinanceJournalEntryUpdateOneWithoutReversalEntryNestedInput
   payment?: Prisma.FinancePaymentUpdateOneWithoutJournalEntryNestedInput
+  payrollRun?: Prisma.PayrollRunUpdateOneWithoutFinanceJournalEntryNestedInput
 }
 
 export type FinanceJournalEntryUncheckedUpdateWithoutReversalEntryInput = {
@@ -995,6 +1129,7 @@ export type FinanceJournalEntryUncheckedUpdateWithoutReversalEntryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.FinanceJournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
   payment?: Prisma.FinancePaymentUncheckedUpdateOneWithoutJournalEntryNestedInput
+  payrollRun?: Prisma.PayrollRunUncheckedUpdateOneWithoutFinanceJournalEntryNestedInput
 }
 
 export type FinanceJournalEntryUpsertWithoutReversedFromInput = {
@@ -1027,6 +1162,7 @@ export type FinanceJournalEntryUpdateWithoutReversedFromInput = {
   lines?: Prisma.FinanceJournalLineUpdateManyWithoutJournalEntryNestedInput
   reversalEntry?: Prisma.FinanceJournalEntryUpdateOneWithoutReversedFromNestedInput
   payment?: Prisma.FinancePaymentUpdateOneWithoutJournalEntryNestedInput
+  payrollRun?: Prisma.PayrollRunUpdateOneWithoutFinanceJournalEntryNestedInput
 }
 
 export type FinanceJournalEntryUncheckedUpdateWithoutReversedFromInput = {
@@ -1048,6 +1184,7 @@ export type FinanceJournalEntryUncheckedUpdateWithoutReversedFromInput = {
   lines?: Prisma.FinanceJournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
   reversalEntry?: Prisma.FinanceJournalEntryUncheckedUpdateOneWithoutReversedFromNestedInput
   payment?: Prisma.FinancePaymentUncheckedUpdateOneWithoutJournalEntryNestedInput
+  payrollRun?: Prisma.PayrollRunUncheckedUpdateOneWithoutFinanceJournalEntryNestedInput
 }
 
 export type FinanceJournalEntryCreateWithoutLinesInput = {
@@ -1069,6 +1206,7 @@ export type FinanceJournalEntryCreateWithoutLinesInput = {
   reversedFrom?: Prisma.FinanceJournalEntryCreateNestedOneWithoutReversalEntryInput
   reversalEntry?: Prisma.FinanceJournalEntryCreateNestedOneWithoutReversedFromInput
   payment?: Prisma.FinancePaymentCreateNestedOneWithoutJournalEntryInput
+  payrollRun?: Prisma.PayrollRunCreateNestedOneWithoutFinanceJournalEntryInput
 }
 
 export type FinanceJournalEntryUncheckedCreateWithoutLinesInput = {
@@ -1090,6 +1228,7 @@ export type FinanceJournalEntryUncheckedCreateWithoutLinesInput = {
   updatedAt?: Date | string
   reversalEntry?: Prisma.FinanceJournalEntryUncheckedCreateNestedOneWithoutReversedFromInput
   payment?: Prisma.FinancePaymentUncheckedCreateNestedOneWithoutJournalEntryInput
+  payrollRun?: Prisma.PayrollRunUncheckedCreateNestedOneWithoutFinanceJournalEntryInput
 }
 
 export type FinanceJournalEntryCreateOrConnectWithoutLinesInput = {
@@ -1127,6 +1266,7 @@ export type FinanceJournalEntryUpdateWithoutLinesInput = {
   reversedFrom?: Prisma.FinanceJournalEntryUpdateOneWithoutReversalEntryNestedInput
   reversalEntry?: Prisma.FinanceJournalEntryUpdateOneWithoutReversedFromNestedInput
   payment?: Prisma.FinancePaymentUpdateOneWithoutJournalEntryNestedInput
+  payrollRun?: Prisma.PayrollRunUpdateOneWithoutFinanceJournalEntryNestedInput
 }
 
 export type FinanceJournalEntryUncheckedUpdateWithoutLinesInput = {
@@ -1148,6 +1288,7 @@ export type FinanceJournalEntryUncheckedUpdateWithoutLinesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reversalEntry?: Prisma.FinanceJournalEntryUncheckedUpdateOneWithoutReversedFromNestedInput
   payment?: Prisma.FinancePaymentUncheckedUpdateOneWithoutJournalEntryNestedInput
+  payrollRun?: Prisma.PayrollRunUncheckedUpdateOneWithoutFinanceJournalEntryNestedInput
 }
 
 export type FinanceJournalEntryCreateWithoutPaymentInput = {
@@ -1169,6 +1310,7 @@ export type FinanceJournalEntryCreateWithoutPaymentInput = {
   lines?: Prisma.FinanceJournalLineCreateNestedManyWithoutJournalEntryInput
   reversedFrom?: Prisma.FinanceJournalEntryCreateNestedOneWithoutReversalEntryInput
   reversalEntry?: Prisma.FinanceJournalEntryCreateNestedOneWithoutReversedFromInput
+  payrollRun?: Prisma.PayrollRunCreateNestedOneWithoutFinanceJournalEntryInput
 }
 
 export type FinanceJournalEntryUncheckedCreateWithoutPaymentInput = {
@@ -1190,6 +1332,7 @@ export type FinanceJournalEntryUncheckedCreateWithoutPaymentInput = {
   updatedAt?: Date | string
   lines?: Prisma.FinanceJournalLineUncheckedCreateNestedManyWithoutJournalEntryInput
   reversalEntry?: Prisma.FinanceJournalEntryUncheckedCreateNestedOneWithoutReversedFromInput
+  payrollRun?: Prisma.PayrollRunUncheckedCreateNestedOneWithoutFinanceJournalEntryInput
 }
 
 export type FinanceJournalEntryCreateOrConnectWithoutPaymentInput = {
@@ -1227,6 +1370,7 @@ export type FinanceJournalEntryUpdateWithoutPaymentInput = {
   lines?: Prisma.FinanceJournalLineUpdateManyWithoutJournalEntryNestedInput
   reversedFrom?: Prisma.FinanceJournalEntryUpdateOneWithoutReversalEntryNestedInput
   reversalEntry?: Prisma.FinanceJournalEntryUpdateOneWithoutReversedFromNestedInput
+  payrollRun?: Prisma.PayrollRunUpdateOneWithoutFinanceJournalEntryNestedInput
 }
 
 export type FinanceJournalEntryUncheckedUpdateWithoutPaymentInput = {
@@ -1248,6 +1392,7 @@ export type FinanceJournalEntryUncheckedUpdateWithoutPaymentInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.FinanceJournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
   reversalEntry?: Prisma.FinanceJournalEntryUncheckedUpdateOneWithoutReversedFromNestedInput
+  payrollRun?: Prisma.PayrollRunUncheckedUpdateOneWithoutFinanceJournalEntryNestedInput
 }
 
 export type FinanceJournalEntryCreateManyFiscalYearInput = {
@@ -1287,6 +1432,7 @@ export type FinanceJournalEntryUpdateWithoutFiscalYearInput = {
   reversedFrom?: Prisma.FinanceJournalEntryUpdateOneWithoutReversalEntryNestedInput
   reversalEntry?: Prisma.FinanceJournalEntryUpdateOneWithoutReversedFromNestedInput
   payment?: Prisma.FinancePaymentUpdateOneWithoutJournalEntryNestedInput
+  payrollRun?: Prisma.PayrollRunUpdateOneWithoutFinanceJournalEntryNestedInput
 }
 
 export type FinanceJournalEntryUncheckedUpdateWithoutFiscalYearInput = {
@@ -1308,6 +1454,7 @@ export type FinanceJournalEntryUncheckedUpdateWithoutFiscalYearInput = {
   lines?: Prisma.FinanceJournalLineUncheckedUpdateManyWithoutJournalEntryNestedInput
   reversalEntry?: Prisma.FinanceJournalEntryUncheckedUpdateOneWithoutReversedFromNestedInput
   payment?: Prisma.FinancePaymentUncheckedUpdateOneWithoutJournalEntryNestedInput
+  payrollRun?: Prisma.PayrollRunUncheckedUpdateOneWithoutFinanceJournalEntryNestedInput
 }
 
 export type FinanceJournalEntryUncheckedUpdateManyWithoutFiscalYearInput = {
@@ -1381,6 +1528,7 @@ export type FinanceJournalEntrySelect<ExtArgs extends runtime.Types.Extensions.I
   reversedFrom?: boolean | Prisma.FinanceJournalEntry$reversedFromArgs<ExtArgs>
   reversalEntry?: boolean | Prisma.FinanceJournalEntry$reversalEntryArgs<ExtArgs>
   payment?: boolean | Prisma.FinanceJournalEntry$paymentArgs<ExtArgs>
+  payrollRun?: boolean | Prisma.FinanceJournalEntry$payrollRunArgs<ExtArgs>
   _count?: boolean | Prisma.FinanceJournalEntryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["financeJournalEntry"]>
 
@@ -1452,6 +1600,7 @@ export type FinanceJournalEntryInclude<ExtArgs extends runtime.Types.Extensions.
   reversedFrom?: boolean | Prisma.FinanceJournalEntry$reversedFromArgs<ExtArgs>
   reversalEntry?: boolean | Prisma.FinanceJournalEntry$reversalEntryArgs<ExtArgs>
   payment?: boolean | Prisma.FinanceJournalEntry$paymentArgs<ExtArgs>
+  payrollRun?: boolean | Prisma.FinanceJournalEntry$payrollRunArgs<ExtArgs>
   _count?: boolean | Prisma.FinanceJournalEntryCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type FinanceJournalEntryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1471,6 +1620,7 @@ export type $FinanceJournalEntryPayload<ExtArgs extends runtime.Types.Extensions
     reversedFrom: Prisma.$FinanceJournalEntryPayload<ExtArgs> | null
     reversalEntry: Prisma.$FinanceJournalEntryPayload<ExtArgs> | null
     payment: Prisma.$FinancePaymentPayload<ExtArgs> | null
+    payrollRun: Prisma.$PayrollRunPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1888,6 +2038,7 @@ export interface Prisma__FinanceJournalEntryClient<T, Null = never, ExtArgs exte
   reversedFrom<T extends Prisma.FinanceJournalEntry$reversedFromArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceJournalEntry$reversedFromArgs<ExtArgs>>): Prisma.Prisma__FinanceJournalEntryClient<runtime.Types.Result.GetResult<Prisma.$FinanceJournalEntryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   reversalEntry<T extends Prisma.FinanceJournalEntry$reversalEntryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceJournalEntry$reversalEntryArgs<ExtArgs>>): Prisma.Prisma__FinanceJournalEntryClient<runtime.Types.Result.GetResult<Prisma.$FinanceJournalEntryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   payment<T extends Prisma.FinanceJournalEntry$paymentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceJournalEntry$paymentArgs<ExtArgs>>): Prisma.Prisma__FinancePaymentClient<runtime.Types.Result.GetResult<Prisma.$FinancePaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  payrollRun<T extends Prisma.FinanceJournalEntry$payrollRunArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FinanceJournalEntry$payrollRunArgs<ExtArgs>>): Prisma.Prisma__PayrollRunClient<runtime.Types.Result.GetResult<Prisma.$PayrollRunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2412,6 +2563,25 @@ export type FinanceJournalEntry$paymentArgs<ExtArgs extends runtime.Types.Extens
    */
   include?: Prisma.FinancePaymentInclude<ExtArgs> | null
   where?: Prisma.FinancePaymentWhereInput
+}
+
+/**
+ * FinanceJournalEntry.payrollRun
+ */
+export type FinanceJournalEntry$payrollRunArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayrollRun
+   */
+  select?: Prisma.PayrollRunSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayrollRun
+   */
+  omit?: Prisma.PayrollRunOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayrollRunInclude<ExtArgs> | null
+  where?: Prisma.PayrollRunWhereInput
 }
 
 /**

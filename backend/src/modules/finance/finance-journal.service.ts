@@ -1,5 +1,4 @@
 
-import { randomUUID } from "node:crypto";
 import type {
   Prisma,
   PrismaClient
@@ -89,23 +88,33 @@ const validateBalancedLines = (
   }
 };
 
+// Ensure a journal entry uses at least two different accounts.
+const validateDistinctAccounts = (
+  lines: { accountId: string }[]
+) => {
+  const uniqueAccountIds = new Set(
+    lines.map(line => line.accountId)
+  );
+
+  if (uniqueAccountIds.size < 2) {
+    throw new FinanceJournalError(
+      "A journal entry must use at least two different accounts"
+    );
+  }
+};
+
 // Get the tenant's configured base currency.
 const getTenantBaseCurrency = async (
   tx: FinanceDB
 ): Promise<string> => {
-  const settings = await tx.financeSettings.findUnique({
+  const settings = await tx.financeSettings.upsert({
     where: { key: "DEFAULT" },
+    create: { key: "DEFAULT" },
+    update: {},
     select: {
       baseCurrency: true
     }
   });
-
-  if (!settings) {
-    throw new FinanceJournalError(
-      "Finance Settings are not configured",
-      500
-    );
-  }
 
   return settings.baseCurrency.toUpperCase();
 };
@@ -175,6 +184,55 @@ const lockFiscalYears = async (
   for (const fiscalYearId of uniqueIds) {
     await lockFiscalYear(tx, fiscalYearId);
   }
+};
+
+// Generate a sequential journal number for the calendar year.
+const generateJournalEntryNumber = async (
+  tx: FinanceDB,
+  entryDate: Date
+): Promise<string> => {
+  const year = entryDate.getUTCFullYear();
+  const prefix = `JV-${year}-`;
+
+  // Serialize number generation for this calendar year.
+  await tx.$queryRaw`
+    SELECT 1 AS locked
+    FROM (
+      SELECT pg_advisory_xact_lock(
+        hashtext('nexora-finance-journal-numbering'),
+        ${year}
+      )
+    ) AS lock_result
+  `;
+
+  // Find existing journal numbers for this year.
+  const existingEntries = await tx.financeJournalEntry.findMany({
+    where: {
+      entryNumber: {
+        startsWith: prefix
+      }
+    },
+    select: {
+      entryNumber: true
+    }
+  });
+
+  let highestNumber = 0;
+
+  for (const entry of existingEntries) {
+    const match = entry.entryNumber.match(
+      new RegExp(`^JV-${year}-(\\d+)$`)
+    );
+
+    if (match) {
+      highestNumber = Math.max(
+        highestNumber,
+        Number(match[1])
+      );
+    }
+  }
+
+  return `${prefix}${String(highestNumber + 1).padStart(4, "0")}`;
 };
 
 // Validate fiscal year inside the active transaction.
@@ -257,78 +315,226 @@ const getExistingLines = (
   }));
 };
 
+
+/**
+ * Create a draft journal using an existing transaction.
+ * Does not open a new transaction.
+ */
+export const createFinanceJournalInTransaction = async (
+  tx: FinanceDB,
+  input: CreateFinanceJournalInput,
+  createdByUserId?: string | null
+) => {
+  validateBalancedLines(input.lines);
+  validateDistinctAccounts(input.lines);
+
+  const baseCurrency = await getTenantBaseCurrency(tx);
+
+  const currencyDetails = resolveCreateCurrency(
+    baseCurrency,
+    input.currency,
+    input.exchangeRate
+  );
+
+  await lockFiscalYear(tx, input.fiscalYearId);
+
+  await validateFiscalYear(
+    tx,
+    input.fiscalYearId,
+    input.entryDate
+  );
+
+  await validateAccounts(tx, input.lines);
+
+  const entryNumber = await generateJournalEntryNumber(
+    tx,
+    input.entryDate
+  );
+
+  return tx.financeJournalEntry.create({
+    data: {
+      entryNumber,
+      entryDate: input.entryDate,
+      description: input.description,
+      reference: input.reference,
+      currency: currencyDetails.currency,
+      exchangeRate: currencyDetails.exchangeRate,
+      baseCurrency,
+      fiscalYearId: input.fiscalYearId,
+      createdByUserId: createdByUserId ?? null,
+      status: "DRAFT",
+      lines: {
+        create: input.lines.map(line => ({
+          accountId: line.accountId,
+          description: line.description,
+          debit: line.debit,
+          credit: line.credit
+        }))
+      }
+    },
+    include: {
+      lines: {
+        include: {
+          account: {
+            select: {
+              id: true,
+              code: true,
+              name: true,
+              accountType: true
+            }
+          }
+        }
+      },
+      fiscalYear: true
+    }
+  });
+};
+
+
+/**
+ * Post a draft journal using an existing transaction.
+ * Does not open a new transaction.
+ */
+export const postFinanceJournalInTransaction = async (
+  tx: FinanceDB,
+  journalId: string,
+  postedByUserId: string
+) => {
+  const initialJournal =
+    await tx.financeJournalEntry.findUnique({
+      where: { id: journalId },
+      select: {
+        id: true,
+        fiscalYearId: true
+      }
+    });
+
+  if (!initialJournal) {
+    throw new FinanceJournalError(
+      "Journal entry not found",
+      404
+    );
+  }
+
+  await lockFiscalYear(tx, initialJournal.fiscalYearId);
+
+  const journal = await tx.financeJournalEntry.findUnique({
+    where: { id: journalId },
+    include: { lines: true }
+  });
+
+  if (!journal) {
+    throw new FinanceJournalError(
+      "Journal entry not found",
+      404
+    );
+  }
+
+  if (journal.status !== "DRAFT") {
+    throw new FinanceJournalError(
+      "Only draft journal entries can be posted"
+    );
+  }
+
+  if (journal.fiscalYearId !== initialJournal.fiscalYearId) {
+    throw new FinanceJournalError(
+      "Journal fiscal year changed. Please reload it.",
+      409
+    );
+  }
+
+  const existingLines = getExistingLines(journal.lines);
+
+  validateBalancedLines(existingLines);
+  validateDistinctAccounts(existingLines);
+
+  await validateFiscalYear(
+    tx,
+    journal.fiscalYearId,
+    journal.entryDate
+  );
+
+  await validateAccounts(tx, journal.lines);
+
+  const updated = await tx.financeJournalEntry.updateMany({
+    where: {
+      id: journalId,
+      status: "DRAFT",
+      updatedAt: journal.updatedAt,
+      fiscalYearId: initialJournal.fiscalYearId
+    },
+    data: {
+      status: "POSTED",
+      postedByUserId,
+      postedAt: new Date()
+    }
+  });
+
+  if (updated.count !== 1) {
+    throw new FinanceJournalError(
+      "Journal entry has already been changed. Please reload it.",
+      409
+    );
+  }
+
+  return tx.financeJournalEntry.findUnique({
+    where: { id: journalId },
+    include: {
+      fiscalYear: true,
+      lines: {
+        include: {
+          account: true
+        }
+      }
+    }
+  });
+};
+
+
+/**
+ * Create and post a journal in the caller's transaction.
+ * Any failure rolls back both operations when the outer
+ * transaction is rolled back.
+ */
+export const createAndPostFinanceJournalInTransaction = async (
+  tx: FinanceDB,
+  input: CreateFinanceJournalInput,
+  userId: string
+) => {
+  const journal = await createFinanceJournalInTransaction(
+    tx,
+    input,
+    userId
+  );
+
+  return postFinanceJournalInTransaction(
+    tx,
+    journal.id,
+    userId
+  );
+};
+
+
 // Create a draft journal entry.
 export const createFinanceJournal = async (
   tenantDB: PrismaClient,
   input: CreateFinanceJournalInput,
   createdByUserId?: string | null
 ) => {
-  validateBalancedLines(input.lines);
-
   return tenantDB.$transaction(
     async tx => {
-      const baseCurrency = await getTenantBaseCurrency(tx);
-
-      const currencyDetails = resolveCreateCurrency(
-        baseCurrency,
-        input.currency,
-        input.exchangeRate
-      );
-
-      // Lock before checking whether the fiscal year is open.
-      await lockFiscalYear(tx, input.fiscalYearId);
-
-      await validateFiscalYear(
+      return createFinanceJournalInTransaction(
         tx,
-        input.fiscalYearId,
-        input.entryDate
+        input,
+        createdByUserId
       );
-
-      await validateAccounts(tx, input.lines);
-
-      return tx.financeJournalEntry.create({
-        data: {
-          entryNumber: `JE-${randomUUID()}`,
-          entryDate: input.entryDate,
-          description: input.description,
-          reference: input.reference,
-          currency: currencyDetails.currency,
-          exchangeRate: currencyDetails.exchangeRate,
-          baseCurrency,
-          fiscalYearId: input.fiscalYearId,
-          createdByUserId: createdByUserId ?? null,
-          status: "DRAFT",
-          lines: {
-            create: input.lines.map(line => ({
-              accountId: line.accountId,
-              description: line.description,
-              debit: line.debit,
-              credit: line.credit
-            }))
-          }
-        },
-        include: {
-          lines: {
-            include: {
-              account: {
-                select: {
-                  id: true,
-                  code: true,
-                  name: true,
-                  accountType: true
-                }
-              }
-            }
-          },
-          fiscalYear: true
-        }
-      });
     },
     {
-      isolationLevel: "Serializable"
+      isolationLevel: "ReadCommitted"
     }
   );
 };
+
 
 // Get all journal entries.
 export const getFinanceJournals = async (
@@ -360,6 +566,7 @@ export const getFinanceJournals = async (
   });
 };
 
+
 // Get a journal entry by ID.
 export const getFinanceJournalById = async (
   tenantDB: PrismaClient,
@@ -388,6 +595,7 @@ export const getFinanceJournalById = async (
 
   return journal;
 };
+
 
 // Update a draft journal entry.
 export const updateFinanceJournal = async (
@@ -423,13 +631,11 @@ export const updateFinanceJournal = async (
       const targetFiscalYearId =
         input.fiscalYearId ?? initialJournal.fiscalYearId;
 
-      // Lock both years in sorted order to avoid lock-order deadlocks.
       await lockFiscalYears(tx, [
         initialJournal.fiscalYearId,
         targetFiscalYearId
       ]);
 
-      // Read again after acquiring the fiscal-year locks.
       const journal = await tx.financeJournalEntry.findUnique({
         where: { id: journalId },
         include: { lines: true }
@@ -467,9 +673,9 @@ export const updateFinanceJournal = async (
       const lines = input.lines ?? getExistingLines(journal.lines);
 
       validateBalancedLines(lines);
+      validateDistinctAccounts(lines);
       await validateAccounts(tx, lines);
 
-      // Preserve the original base currency.
       const baseCurrency = journal.baseCurrency.toUpperCase();
 
       const currency = (
@@ -513,7 +719,6 @@ export const updateFinanceJournal = async (
         );
       }
 
-      // Optimistic concurrency check.
       const claimed = await tx.financeJournalEntry.updateMany({
         where: {
           id: journalId,
@@ -581,6 +786,7 @@ export const updateFinanceJournal = async (
   );
 };
 
+
 // Post a draft journal entry.
 export const postFinanceJournal = async (
   tenantDB: PrismaClient,
@@ -589,105 +795,18 @@ export const postFinanceJournal = async (
 ) => {
   return tenantDB.$transaction(
     async tx => {
-      const initialJournal =
-        await tx.financeJournalEntry.findUnique({
-          where: { id: journalId },
-          select: {
-            id: true,
-            fiscalYearId: true
-          }
-        });
-
-      if (!initialJournal) {
-        throw new FinanceJournalError(
-          "Journal entry not found",
-          404
-        );
-      }
-
-      await lockFiscalYear(
+      return postFinanceJournalInTransaction(
         tx,
-        initialJournal.fiscalYearId
+        journalId,
+        postedByUserId
       );
-
-      const journal = await tx.financeJournalEntry.findUnique({
-        where: { id: journalId },
-        include: { lines: true }
-      });
-
-      if (!journal) {
-        throw new FinanceJournalError(
-          "Journal entry not found",
-          404
-        );
-      }
-
-      if (journal.status !== "DRAFT") {
-        throw new FinanceJournalError(
-          "Only draft journal entries can be posted"
-        );
-      }
-
-      if (journal.fiscalYearId !== initialJournal.fiscalYearId) {
-        throw new FinanceJournalError(
-          "Journal fiscal year changed. Please reload it.",
-          409
-        );
-      }
-
-      validateBalancedLines(
-        getExistingLines(journal.lines)
-      );
-
-      await validateFiscalYear(
-        tx,
-        journal.fiscalYearId,
-        journal.entryDate
-      );
-
-      await validateAccounts(
-        tx,
-        journal.lines
-      );
-
-      const updated = await tx.financeJournalEntry.updateMany({
-        where: {
-          id: journalId,
-          status: "DRAFT",
-          updatedAt: journal.updatedAt,
-          fiscalYearId: initialJournal.fiscalYearId
-        },
-        data: {
-          status: "POSTED",
-          postedByUserId,
-          postedAt: new Date()
-        }
-      });
-
-      if (updated.count !== 1) {
-        throw new FinanceJournalError(
-          "Journal entry has already been changed. Please reload it.",
-          409
-        );
-      }
-
-      return tx.financeJournalEntry.findUnique({
-        where: { id: journalId },
-        include: {
-          fiscalYear: true,
-          lines: {
-            include: {
-              account: true
-            }
-          }
-        }
-      });
     },
     {
       isolationLevel: "Serializable"
     }
   );
 };
+
 
 // Reverse a posted journal entry.
 export const reverseFinanceJournal = async (
@@ -731,7 +850,6 @@ export const reverseFinanceJournal = async (
         );
       }
 
-      // Lock the reversal fiscal year before validating it.
       await lockFiscalYear(
         tx,
         reversalFiscalYearId
@@ -752,9 +870,17 @@ export const reverseFinanceJournal = async (
         getExistingLines(original.lines)
       );
 
+      // Intentionally do not validate distinct accounts here.
+      // Historical entries must remain reversible.
+
+      const entryNumber = await generateJournalEntryNumber(
+        tx,
+        reversalDate
+      );
+
       const reversal = await tx.financeJournalEntry.create({
         data: {
-          entryNumber: `JE-${randomUUID()}`,
+          entryNumber,
           entryDate: reversalDate,
           description: `Reversal of ${original.entryNumber}`,
           reference: original.reference,
@@ -808,7 +934,7 @@ export const reverseFinanceJournal = async (
       return reversal;
     },
     {
-      isolationLevel: "Serializable"
+      isolationLevel: "ReadCommitted"
     }
   );
 };
