@@ -1,0 +1,11 @@
+
+fastapi
+uvicorn[standard]
+psycopg[binary,pool]
+pgvector
+pydantic-settings
+python-multipart
+pypdf
+python-docx
+PyJWT
+httpx

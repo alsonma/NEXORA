@@ -1,0 +1,340 @@
+
+.application-page {
+  min-height: 100vh;
+  padding: 30px;
+  background: #0b1020;
+  color: #e8eaf0;
+}
+
+.application-header,
+.application-section-heading,
+.application-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.application-header {
+  margin-bottom: 28px;
+}
+
+.application-eyebrow {
+  color: #818cf8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.application-header h1 {
+  margin: 8px 0;
+  font-size: 30px;
+}
+
+.application-header p,
+.application-section-heading p,
+.application-list-heading p {
+  margin: 6px 0 0;
+  color: #929bb0;
+  font-size: 14px;
+}
+
+.application-total,
+.application-stat {
+  padding: 18px 22px;
+  border: 1px solid #252e43;
+  border-radius: 12px;
+  background: #141c30;
+}
+
+.application-total {
+  min-width: 150px;
+}
+
+.application-total span,
+.application-stat span {
+  display: block;
+  color: #929bb0;
+  font-size: 13px;
+}
+
+.application-total strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 28px;
+}
+
+.application-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.application-stat strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 25px;
+}
+
+.application-card {
+  margin-bottom: 25px;
+  padding: 25px;
+  border: 1px solid #252e43;
+  border-radius: 14px;
+  background: #141c30;
+}
+
+.application-card h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.application-section-heading,
+.application-list-heading {
+  margin-bottom: 22px;
+}
+
+.application-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.application-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #cbd2e1;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.application-form input,
+.application-form select,
+.application-form textarea,
+.application-filters input,
+.application-filters select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #303b53;
+  border-radius: 8px;
+  outline: none;
+  background: #0d1528;
+  color: #fff;
+  font-size: 14px;
+}
+
+.application-form input:focus,
+.application-form select:focus,
+.application-form textarea:focus,
+.application-filters input:focus,
+.application-filters select:focus {
+  border-color: #818cf8;
+}
+
+.application-form textarea {
+  resize: vertical;
+}
+
+.application-notes-label {
+  margin-top: 20px;
+}
+
+.application-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+
+.application-form-actions button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  background: #6366f1;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.application-form-actions button:hover {
+  background: #4f46e5;
+}
+
+.application-form-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.application-hint {
+  margin-top: 12px;
+  color: #fbbf24;
+  font-size: 13px;
+}
+
+.application-filters {
+  display: flex;
+  gap: 12px;
+}
+
+.application-filters input {
+  min-width: 220px;
+}
+
+.application-filters select {
+  min-width: 150px;
+}
+
+.application-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.application-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.application-table th {
+  padding: 15px 13px;
+  border-bottom: 1px solid #303b53;
+  color: #929bb0;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.application-table td {
+  padding: 15px 13px;
+  border-bottom: 1px solid #252e43;
+  color: #cbd2e1;
+  font-size: 13px;
+}
+
+.application-table tbody tr:hover {
+  background: #1a2540;
+}
+
+.application-table td strong {
+  color: #fff;
+}
+
+.application-status {
+  min-width: 130px;
+  padding: 8px 10px;
+  border: 1px solid #46516a;
+  border-radius: 7px;
+  background: #202b43;
+  color: #e8eaf0;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.application-status:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.status-applied {
+  border-color: #64748b;
+}
+
+.status-screening {
+  border-color: #3b82f6;
+}
+
+.status-shortlisted {
+  border-color: #8b5cf6;
+}
+
+.status-interview {
+  border-color: #d97706;
+}
+
+.status-offered {
+  border-color: #0891b2;
+}
+
+.status-hired {
+  border-color: #16a34a;
+}
+
+.status-rejected,
+.status-withdrawn {
+  border-color: #dc2626;
+}
+
+.application-empty {
+  padding: 35px 15px;
+  color: #929bb0;
+  text-align: center;
+}
+
+.application-alert {
+  margin-bottom: 20px;
+  padding: 13px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.application-alert.error {
+  border: 1px solid #7f3038;
+  background: #351c28;
+  color: #fca5a5;
+}
+
+.application-alert.success {
+  border: 1px solid #236b50;
+  background: #15352d;
+  color: #86efac;
+}
+
+@media (max-width: 900px) {
+  .application-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .application-list-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .application-filters {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 650px) {
+  .application-page {
+    padding: 18px;
+  }
+
+  .application-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .application-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .application-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .application-filters {
+    flex-direction: column;
+  }
+
+  .application-filters input,
+  .application-filters select {
+    min-width: 0;
+  }
+
+  .application-card {
+    padding: 18px;
+  }
+}

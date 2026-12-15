@@ -1,0 +1,277 @@
+
+.leave-setup-page {
+  min-height: 100vh;
+  padding: 30px;
+  background: #f6f8fc;
+  color: #202938;
+}
+
+.leave-setup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.leave-setup-header span {
+  color: #7b879a;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.4px;
+}
+
+.leave-setup-header h1 {
+  margin: 8px 0;
+  font-size: 28px;
+}
+
+.leave-setup-header p,
+.setup-card-heading p {
+  color: #8490a3;
+  font-size: 13px;
+  margin: 0;
+}
+
+.setup-refresh,
+.setup-secondary {
+  padding: 10px 16px;
+  background: white;
+  border: 1px solid #dce2ec;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.setup-card {
+  background: white;
+  padding: 24px;
+  border: 1px solid #e8edf4;
+  border-radius: 13px;
+  margin-bottom: 24px;
+}
+
+.setup-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 23px;
+}
+
+.setup-card-heading h2 {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+
+.setup-count {
+  background: #eef2ff;
+  color: #5148ca;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.setup-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 17px;
+}
+
+.setup-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 17px;
+}
+
+.setup-field label {
+  font-size: 12px;
+  font-weight: 650;
+  color: #465166;
+}
+
+.setup-field input,
+.setup-field select,
+.setup-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #dfe5ee;
+  border-radius: 8px;
+  background: white;
+  color: #202938;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.setup-field input:focus,
+.setup-field select:focus,
+.setup-field textarea:focus {
+  border-color: #635bdb;
+  box-shadow: 0 0 0 3px rgba(99, 91, 219, 0.1);
+}
+
+.setup-field textarea {
+  resize: vertical;
+}
+
+.setup-checkboxes {
+  display: flex;
+  gap: 25px;
+  margin: 10px 0 22px;
+}
+
+.setup-checkboxes label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: #465166;
+  font-size: 13px;
+}
+
+.setup-checkboxes input {
+  accent-color: #5148ca;
+}
+
+.setup-form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.setup-primary {
+  padding: 12px 19px;
+  border: none;
+  border-radius: 8px;
+  background: #5148ca;
+  color: white;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.setup-primary:hover {
+  background: #4038ad;
+}
+
+.setup-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.setup-table-wrapper {
+  overflow-x: auto;
+}
+
+.setup-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+}
+
+.setup-table th,
+.setup-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #edf0f5;
+  text-align: left;
+  font-size: 12px;
+}
+
+.setup-table th {
+  background: #fafbfe;
+  color: #78849a;
+  font-weight: 700;
+}
+
+.setup-table td {
+  color: #465166;
+}
+
+.setup-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.setup-row-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.setup-row-actions button {
+  padding: 7px 10px;
+  border: 1px solid #dce2ec;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.setup-row-actions .deactivate-action {
+  color: #dc4545;
+  border-color: #fecaca;
+}
+
+.setup-row-actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.setup-empty {
+  text-align: center !important;
+  color: #8490a3 !important;
+  padding: 30px !important;
+}
+
+.setup-alert {
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.setup-alert.error {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.setup-alert.success {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.setup-hint {
+  color: #b45309;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.leave-setup-loading {
+  padding: 50px;
+  text-align: center;
+  color: #64748b;
+}
+
+@media (max-width: 850px) {
+  .setup-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .leave-setup-page {
+    padding: 16px;
+  }
+
+  .setup-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .setup-checkboxes {
+    flex-direction: column;
+    gap: 12px;
+  }
+}

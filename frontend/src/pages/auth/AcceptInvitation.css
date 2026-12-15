@@ -1,0 +1,238 @@
+
+.accept-invitation-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.12), transparent 32%),
+    radial-gradient(circle at 85% 85%, rgba(99, 102, 241, 0.10), transparent 32%),
+    #f4f6fb;
+}
+
+.accept-invitation-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 38px 42px 24px;
+  background: #ffffff;
+  border: 1px solid #e8ebf2;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.09);
+}
+
+.accept-invitation-brand {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.accept-invitation-brand img {
+  width: 175px;
+  height: auto;
+  object-fit: contain;
+}
+
+.accept-invitation-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.invitation-icon {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 17px;
+  color: #315bd6;
+  background: #edf2ff;
+  border-radius: 16px;
+}
+
+.invitation-eyebrow {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.accept-invitation-heading h1,
+.invitation-invalid h1 {
+  margin: 9px 0 10px;
+  color: #172033;
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+
+.accept-invitation-heading p,
+.invitation-invalid p {
+  margin: 0;
+  color: #778196;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.accept-invitation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.invitation-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.invitation-form-group label {
+  color: #344054;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.invitation-input-wrapper {
+  height: 49px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 14px;
+  color: #8993a6;
+  background: #fbfcfe;
+  border: 1px solid #e1e6ef;
+  border-radius: 9px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.invitation-input-wrapper:focus-within {
+  border-color: #5578e8;
+  box-shadow: 0 0 0 3px rgba(85, 120, 232, 0.10);
+}
+
+.invitation-input-wrapper input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  color: #202b40;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 13px;
+}
+
+.invitation-input-wrapper input::placeholder {
+  color: #a5adbb;
+}
+
+.invitation-password-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  color: #8993a6;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.invitation-password-toggle:hover {
+  color: #315bd6;
+}
+
+.invitation-field-hint {
+  color: #929bad;
+  font-size: 11px;
+}
+
+.invitation-error {
+  padding: 11px 13px;
+  color: #b42318;
+  background: #fff1f0;
+  border: 1px solid #ffd6d2;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.accept-invitation-button {
+  height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 3px;
+  color: #ffffff;
+  background: #315bd6;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.accept-invitation-button:hover:not(:disabled) {
+  background: #244bbd;
+  transform: translateY(-1px);
+}
+
+.accept-invitation-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.invitation-security {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 23px;
+  color: #8993a6;
+  font-size: 11px;
+  text-align: center;
+}
+
+.invitation-security svg {
+  flex-shrink: 0;
+  color: #3b9b72;
+}
+
+.accept-invitation-footer {
+  margin-top: 25px;
+  padding-top: 18px;
+  color: #a0a8b7;
+  border-top: 1px solid #edf0f5;
+  font-size: 11px;
+  text-align: center;
+}
+
+.invitation-invalid {
+  padding: 12px 0 25px;
+  text-align: center;
+}
+
+.invitation-invalid a {
+  display: inline-flex;
+  margin-top: 22px;
+  color: #315bd6;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.invitation-invalid a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 520px) {
+  .accept-invitation-card {
+    padding: 30px 22px 22px;
+  }
+
+  .accept-invitation-heading h1,
+  .invitation-invalid h1 {
+    font-size: 24px;
+  }
+}

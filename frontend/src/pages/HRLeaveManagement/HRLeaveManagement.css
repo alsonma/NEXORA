@@ -1,0 +1,279 @@
+
+.hr-leave-page {
+  min-height: 100vh;
+  padding: 30px;
+  background: #f6f8fc;
+  color: #202938;
+}
+
+.hr-leave-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.hr-leave-eyebrow {
+  color: #7b879a;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.4px;
+}
+
+.hr-leave-header h1 {
+  margin: 8px 0;
+  font-size: 28px;
+}
+
+.hr-leave-header p,
+.hr-leave-list-header p {
+  margin: 0;
+  color: #8490a3;
+  font-size: 13px;
+}
+
+.hr-leave-refresh {
+  padding: 10px 17px;
+  border: 1px solid #dce2ec;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+}
+
+.hr-leave-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.hr-leave-stat {
+  padding: 21px;
+  background: white;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+}
+
+.hr-leave-stat span {
+  display: block;
+  color: #8490a3;
+  font-size: 12px;
+}
+
+.hr-leave-stat strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 27px;
+}
+
+.pending-stat strong {
+  color: #d18a16;
+}
+
+.approved-stat strong {
+  color: #15945a;
+}
+
+.rejected-stat strong {
+  color: #dc4545;
+}
+
+.hr-leave-list {
+  padding: 23px;
+  background: white;
+  border: 1px solid #e8edf4;
+  border-radius: 13px;
+}
+
+.hr-leave-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  gap: 15px;
+}
+
+.hr-leave-list-header h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.hr-leave-list-header select {
+  padding: 10px 12px;
+  border: 1px solid #dfe5ee;
+  border-radius: 8px;
+  background: white;
+}
+
+.hr-leave-table-wrapper {
+  overflow-x: auto;
+}
+
+.hr-leave-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+}
+
+.hr-leave-table th,
+.hr-leave-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #edf0f5;
+  text-align: left;
+  vertical-align: top;
+  font-size: 12px;
+}
+
+.hr-leave-table th {
+  color: #78849a;
+  background: #fafbfe;
+  font-weight: 700;
+}
+
+.hr-leave-table td {
+  color: #465166;
+}
+
+.hr-leave-table td small {
+  display: block;
+  margin-top: 5px;
+  color: #929caf;
+}
+
+.hr-leave-dates {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.hr-leave-reason {
+  max-width: 180px;
+  line-height: 1.5;
+}
+
+.hr-leave-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.hr-leave-status.pending {
+  background: #fff5dc;
+  color: #a66a00;
+}
+
+.hr-leave-status.approved {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.hr-leave-status.rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.hr-leave-status.cancelled {
+  background: #edf0f5;
+  color: #64748b;
+}
+
+.hr-leave-review {
+  min-width: 170px;
+}
+
+.hr-leave-review textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px;
+  border: 1px solid #dfe5ee;
+  border-radius: 7px;
+  resize: vertical;
+  font: inherit;
+  font-size: 11px;
+}
+
+.hr-leave-actions {
+  display: flex;
+  gap: 7px;
+  margin-top: 7px;
+}
+
+.hr-leave-actions button {
+  padding: 7px 10px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.hr-leave-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.hr-approve-btn {
+  background: #15945a;
+}
+
+.hr-reject-btn {
+  background: #dc4545;
+}
+
+.hr-review-remarks {
+  color: #8490a3;
+  font-size: 11px;
+}
+
+.hr-leave-empty,
+.hr-leave-loading {
+  padding: 45px 20px;
+  text-align: center;
+  color: #8490a3;
+}
+
+.hr-leave-alert {
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.hr-leave-alert.error {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.hr-leave-alert.success {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+@media (max-width: 800px) {
+  .hr-leave-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hr-leave-list-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 550px) {
+  .hr-leave-page {
+    padding: 16px;
+  }
+
+  .hr-leave-header h1 {
+    font-size: 23px;
+  }
+
+  .hr-leave-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
