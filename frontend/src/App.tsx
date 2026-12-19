@@ -50,6 +50,7 @@ import FinanceFiscalYears from "./pages/finance/fiscal-years/FinanceFiscalYears"
 import PayrollAccountMappingPage from "./pages/payroll/PayrollAccountMapping";
 import FinancePayments from "./pages/finance/payments/FinancePayments";
 import FinanceTrialBalance from "./pages/finance/reports/FinanceTrialBalance";
+import FinancePaymentMapping from "./pages/finance/payment-mapping/FinancePaymentMapping";
 
 import { PermissionProvider } from "./context/PermissionContext";
 
@@ -459,20 +460,24 @@ function App() {
           <Route index element={<FinanceDashboard />} />
           <Route path="accounts" element={<FinanceAccounts />} />
           <Route
+            path="payment-mapping"
+            element={<FinancePaymentMapping />}
+          />
+          <Route
             path="reports/trial-balance"
             element={<FinanceTrialBalance />}
           />
         </Route>
         {/* Journal Entries route will be added next */}
 
-      {/* FALLBACK */}
+        {/* FALLBACK */}
 
-      <Route
-        path="*"
-        element={<Navigate to="/" replace />}
-      />
+        <Route
+          path="*"
+          element={<Navigate to="/" replace />}
+        />
 
-    </Routes>
+      </Routes>
     </BrowserRouter >
   );
 }

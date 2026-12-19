@@ -1238,6 +1238,15 @@ model FinanceAccount {
   payrollProfessionalTaxPayableMappings PayrollAccountMapping[] @relation("PayrollProfessionalTaxPayable")
   payrollOtherDeductionsPayableMappings PayrollAccountMapping[] @relation("PayrollOtherDeductionsPayable")
 
+
+  paymentMappingCash         FinancePaymentMapping[] @relation("PaymentMappingCash")
+  paymentMappingBankTransfer FinancePaymentMapping[] @relation("PaymentMappingBankTransfer")
+  paymentMappingUPI          FinancePaymentMapping[] @relation("PaymentMappingUPI")
+  paymentMappingCheque       FinancePaymentMapping[] @relation("PaymentMappingCheque")
+  paymentMappingCard         FinancePaymentMapping[] @relation("PaymentMappingCard")
+  paymentMappingOther        FinancePaymentMapping[] @relation("PaymentMappingOther")
+
+
   journalLines FinanceJournalLine[]
   payments     FinancePayment[]
 
@@ -1419,6 +1428,27 @@ model PayrollAccountMapping {
   pfPayableAccount              FinanceAccount @relation("PayrollPFPayable", fields: [pfPayableAccountId], references: [id], onDelete: Restrict)
   professionalTaxPayableAccount FinanceAccount @relation("PayrollProfessionalTaxPayable", fields: [professionalTaxPayableAccountId], references: [id], onDelete: Restrict)
   otherDeductionsPayableAccount FinanceAccount @relation("PayrollOtherDeductionsPayable", fields: [otherDeductionsPayableAccountId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model FinancePaymentMapping {
+  key String @id @default("DEFAULT")
+
+  cashAccountId         String
+  bankTransferAccountId String
+  upiAccountId          String
+  chequeAccountId       String
+  cardAccountId         String
+  otherAccountId        String
+
+  cashAccount         FinanceAccount @relation("PaymentMappingCash", fields: [cashAccountId], references: [id], onDelete: Restrict)
+  bankTransferAccount FinanceAccount @relation("PaymentMappingBankTransfer", fields: [bankTransferAccountId], references: [id], onDelete: Restrict)
+  upiAccount          FinanceAccount @relation("PaymentMappingUPI", fields: [upiAccountId], references: [id], onDelete: Restrict)
+  chequeAccount       FinanceAccount @relation("PaymentMappingCheque", fields: [chequeAccountId], references: [id], onDelete: Restrict)
+  cardAccount         FinanceAccount @relation("PaymentMappingCard", fields: [cardAccountId], references: [id], onDelete: Restrict)
+  otherAccount        FinanceAccount @relation("PaymentMappingOther", fields: [otherAccountId], references: [id], onDelete: Restrict)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

@@ -10,16 +10,50 @@ import {
   CreditCard,
   ArrowDownLeft,
   ArrowUpRight,
+  Plus,
 } from "lucide-react";
 
 import {
   getFinancePayments,
   getFinancePaymentById,
+  getFinanceAccounts,
+  getFinancePaymentMapping,
+  createFinancePayment,
+  type FinanceAccount,
   type FinancePayment,
   type FinancePaymentStatus,
+  type FinancePaymentDirection,
+  type FinancePaymentMethod,
 } from "../../../services/financeService";
 
 import "./FinancePayments.css";
+
+const getTodayDate = () => {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+};
+
+const getMappedAccountId = (
+  method: FinancePaymentMethod,
+  mapping: Awaited<ReturnType<typeof getFinancePaymentMapping>>
+): string => {
+  if (!mapping) return "";
+
+  const accountMap: Record<FinancePaymentMethod, string> = {
+    CASH: mapping.cashAccountId,
+    BANK_TRANSFER: mapping.bankTransferAccountId,
+    UPI: mapping.upiAccountId,
+    CHEQUE: mapping.chequeAccountId,
+    CARD: mapping.cardAccountId,
+    OTHER: mapping.otherAccountId,
+  };
+
+  return accountMap[method] ?? "";
+};
 
 function FinancePayments() {
   // ==================== STATE ====================
@@ -39,6 +73,34 @@ function FinancePayments() {
   const [methodFilter, setMethodFilter] = useState("ALL");
 
   const [showViewModal, setShowViewModal] = useState(false);
+
+  // ==================== CREATE PAYMENT STATE ====================
+
+  const [showCreateModal, setShowCreateModal] = useState(false);
+  const [creatingPayment, setCreatingPayment] = useState(false);
+  const [loadingAccounts, setLoadingAccounts] = useState(false);
+
+  const [availableAccounts, setAvailableAccounts] = useState<FinanceAccount[]>([]);
+  const [paymentMapping, setPaymentMapping] =
+    useState<Awaited<ReturnType<typeof getFinancePaymentMapping>>>(null);
+
+  const [createError, setCreateError] = useState("");
+  const [mappingWarning, setMappingWarning] = useState("");
+
+  const initialForm = {
+    direction: "RECEIPT" as FinancePaymentDirection,
+    method: "CASH" as FinancePaymentMethod,
+    paymentDate: getTodayDate(),
+    amount: "",
+    currency: "INR",
+    exchangeRate: "1",
+    accountId: "",
+    counterpartyName: "",
+    reference: "",
+    notes: "",
+  };
+
+  const [form, setForm] = useState(initialForm);
 
   // ==================== FORMAT HELPERS ====================
 
@@ -83,6 +145,155 @@ function FinancePayments() {
   useEffect(() => {
     void loadPayments();
   }, [loadPayments]);
+
+  // ==================== CREATE PAYMENT MODAL ====================
+
+  const handleOpenCreateModal = async () => {
+    try {
+      setCreateError("");
+      setMappingWarning("");
+      setLoadingAccounts(true);
+
+      const [accountsResult, mappingResult] = await Promise.allSettled([
+        getFinanceAccounts({
+          accountType: "ASSET",
+          status: "ACTIVE",
+        }),
+        getFinancePaymentMapping(),
+      ]);
+
+      if (accountsResult.status === "rejected") {
+        throw accountsResult.reason;
+      }
+
+      const eligibleAccounts = accountsResult.value.filter(
+        (account) =>
+          account.status === "ACTIVE" &&
+          account.accountType === "ASSET" &&
+          (account.accountCategory === "CASH" ||
+            account.accountCategory === "BANK")
+      );
+
+      setAvailableAccounts(eligibleAccounts);
+
+      let mapping = null;
+
+      if (mappingResult.status === "fulfilled") {
+        mapping = mappingResult.value;
+        setPaymentMapping(mapping);
+      } else {
+        setPaymentMapping(null);
+        setMappingWarning(
+          "Payment Mapping could not be loaded. You can still select an account manually."
+        );
+      }
+
+      const defaultAccountId = getMappedAccountId("CASH", mapping);
+
+      setForm({
+        ...initialForm,
+        accountId: eligibleAccounts.some(
+          (account) => account.id === defaultAccountId
+        )
+          ? defaultAccountId
+          : "",
+      });
+
+      setShowCreateModal(true);
+    } catch (err) {
+      console.error("Failed to prepare payment form:", err);
+
+      setCreateError(
+        getErrorMessage(err, "Unable to load payment accounts.")
+      );
+    } finally {
+      setLoadingAccounts(false);
+    }
+  };
+
+  const handleMethodChange = (method: FinancePaymentMethod) => {
+    const suggestedAccountId = getMappedAccountId(
+      method,
+      paymentMapping
+    );
+
+    const validSuggestedAccount = availableAccounts.some(
+      (account) => account.id === suggestedAccountId
+    );
+
+    setForm((previous) => ({
+      ...previous,
+      method,
+      accountId: validSuggestedAccount ? suggestedAccountId : "",
+    }));
+  };
+
+  const handleCreatePayment = async (
+    event: React.FormEvent<HTMLFormElement>
+  ) => {
+    event.preventDefault();
+
+    setCreateError("");
+
+    const amount = Number(form.amount);
+    const exchangeRate = Number(form.exchangeRate);
+
+    if (!form.paymentDate) {
+      setCreateError("Please select a payment date.");
+      return;
+    }
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      setCreateError("Enter a valid amount greater than zero.");
+      return;
+    }
+
+    if (!form.currency.trim() || form.currency.trim().length !== 3) {
+      setCreateError("Enter a valid 3-letter currency code, such as INR.");
+      return;
+    }
+
+    if (!Number.isFinite(exchangeRate) || exchangeRate <= 0) {
+      setCreateError("Enter a valid exchange rate greater than zero.");
+      return;
+    }
+
+    if (!form.accountId) {
+      setCreateError("Please select a cash or bank account.");
+      return;
+    }
+
+    try {
+      setCreatingPayment(true);
+
+      await createFinancePayment({
+        direction: form.direction,
+        method: form.method,
+        paymentDate: form.paymentDate,
+        amount,
+        currency: form.currency.trim().toUpperCase(),
+        exchangeRate,
+        accountId: form.accountId,
+        counterpartyName: form.counterpartyName.trim() || undefined,
+        reference: form.reference.trim() || undefined,
+        notes: form.notes.trim() || undefined,
+      });
+
+      setShowCreateModal(false);
+      setForm(initialForm);
+      setCreateError("");
+
+      await loadPayments();
+    } catch (err) {
+      console.error("Failed to create payment:", err);
+
+      setCreateError(
+        getErrorMessage(err, "Failed to create finance payment.")
+      );
+    } finally {
+      setCreatingPayment(false);
+    }
+  };
 
   // ==================== VIEW PAYMENT DETAILS ====================
 
@@ -183,15 +394,27 @@ function FinancePayments() {
           </p>
         </div>
 
-        <button
-          type="button"
-          className="payment-refresh-button"
-          onClick={() => void loadPayments()}
-          disabled={loading}
-        >
-          <RefreshCw size={16} />
-          {loading ? "Loading..." : "Refresh"}
-        </button>
+        <div className="payment-header-actions">
+          <button
+            type="button"
+            className="payment-create-button"
+            onClick={() => void handleOpenCreateModal()}
+            disabled={loadingAccounts}
+          >
+            <Plus size={16} />
+            {loadingAccounts ? "Loading..." : "Create Payment"}
+          </button>
+
+          <button
+            type="button"
+            className="payment-refresh-button"
+            onClick={() => void loadPayments()}
+            disabled={loading}
+          >
+            <RefreshCw size={16} />
+            {loading ? "Loading..." : "Refresh"}
+          </button>
+        </div>
       </div>
 
       {/* SUMMARY CARDS */}
@@ -420,6 +643,312 @@ function FinancePayments() {
         </span>
       </div>
 
+      {/* ==================== CREATE PAYMENT MODAL ==================== */}
+
+      {showCreateModal && (
+        <div
+          className="payment-modal-overlay"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget && !creatingPayment) {
+              setShowCreateModal(false);
+            }
+          }}
+        >
+          <div className="payment-modal payment-create-modal">
+
+            <div className="payment-modal-header">
+              <div>
+                <h2>Create Payment</h2>
+                <p>Enter the transaction details below.</p>
+              </div>
+
+              <button
+                type="button"
+                className="payment-modal-close"
+                onClick={() => setShowCreateModal(false)}
+                disabled={creatingPayment}
+                title="Close"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <form onSubmit={handleCreatePayment}>
+              <div className="payment-modal-body">
+
+                {createError && (
+                  <div className="payment-error">
+                    {createError}
+                  </div>
+                )}
+
+                {mappingWarning && (
+                  <div className="payment-mapping-warning">
+                    {mappingWarning}
+                  </div>
+                )}
+
+                <div className="payment-form-grid">
+
+                  <div className="payment-form-field">
+                    <label htmlFor="payment-direction">
+                      Transaction Type *
+                    </label>
+
+                    <select
+                      id="payment-direction"
+                      value={form.direction}
+                      onChange={(e) =>
+                        setForm((previous) => ({
+                          ...previous,
+                          direction: e.target.value as FinancePaymentDirection,
+                        }))
+                      }
+                      required
+                    >
+                      <option value="RECEIPT">Receipt - Money In</option>
+                      <option value="PAYMENT">Payment - Money Out</option>
+                    </select>
+                  </div>
+
+                  <div className="payment-form-field">
+                    <label htmlFor="payment-method">
+                      Payment Method *
+                    </label>
+
+                    <select
+                      id="payment-method"
+                      value={form.method}
+                      onChange={(e) =>
+                        handleMethodChange(
+                          e.target.value as FinancePaymentMethod
+                        )
+                      }
+                      required
+                    >
+                      <option value="CASH">Cash</option>
+                      <option value="BANK_TRANSFER">Bank Transfer</option>
+                      <option value="UPI">UPI</option>
+                      <option value="CHEQUE">Cheque</option>
+                      <option value="CARD">Card</option>
+                      <option value="OTHER">Other</option>
+                    </select>
+                  </div>
+
+                  <div className="payment-form-field">
+                    <label htmlFor="payment-date">
+                      Payment Date *
+                    </label>
+
+                    <input
+                      id="payment-date"
+                      type="date"
+                      value={form.paymentDate}
+                      onChange={(e) =>
+                        setForm((previous) => ({
+                          ...previous,
+                          paymentDate: e.target.value,
+                        }))
+                      }
+                      required
+                    />
+                  </div>
+
+                  <div className="payment-form-field">
+                    <label htmlFor="payment-amount">
+                      Amount *
+                    </label>
+
+                    <input
+                      id="payment-amount"
+                      type="number"
+                      min="0.01"
+                      step="0.01"
+                      placeholder="Enter amount"
+                      value={form.amount}
+                      onChange={(e) =>
+                        setForm((previous) => ({
+                          ...previous,
+                          amount: e.target.value,
+                        }))
+                      }
+                      required
+                    />
+                  </div>
+
+                  <div className="payment-form-field">
+                    <label htmlFor="payment-currency">
+                      Currency *
+                    </label>
+
+                    <input
+                      id="payment-currency"
+                      type="text"
+                      maxLength={3}
+                      placeholder="INR"
+                      value={form.currency}
+                      onChange={(e) =>
+                        setForm((previous) => ({
+                          ...previous,
+                          currency: e.target.value.toUpperCase(),
+                        }))
+                      }
+                      required
+                    />
+                  </div>
+
+                  <div className="payment-form-field">
+                    <label htmlFor="payment-exchange-rate">
+                      Exchange Rate *
+                    </label>
+
+                    <input
+                      id="payment-exchange-rate"
+                      type="number"
+                      min="0.000001"
+                      step="any"
+                      value={form.exchangeRate}
+                      onChange={(e) =>
+                        setForm((previous) => ({
+                          ...previous,
+                          exchangeRate: e.target.value,
+                        }))
+                      }
+                      required
+                    />
+                  </div>
+
+                  <div className="payment-form-field payment-form-full">
+                    <label htmlFor="payment-account">
+                      Cash / Bank Account *
+                    </label>
+
+                    <select
+                      id="payment-account"
+                      value={form.accountId}
+                      onChange={(e) =>
+                        setForm((previous) => ({
+                          ...previous,
+                          accountId: e.target.value,
+                        }))
+                      }
+                      required
+                    >
+                      <option value="">Select an account</option>
+
+                      {availableAccounts.map((account) => (
+                        <option key={account.id} value={account.id}>
+                          {account.code} - {account.name} (
+                          {account.accountCategory})
+                        </option>
+                      ))}
+                    </select>
+
+                    <small>
+                      The mapped account is suggested automatically.
+                      You can change it for this transaction.
+                    </small>
+
+                    {availableAccounts.length === 0 && (
+                      <small className="payment-form-hint-error">
+                        No active Cash or Bank accounts are available.
+                      </small>
+                    )}
+                  </div>
+
+                  <div className="payment-form-field payment-form-full">
+                    <label htmlFor="payment-counterparty">
+                      Counterparty Name
+                    </label>
+
+                    <input
+                      id="payment-counterparty"
+                      type="text"
+                      placeholder="Customer, vendor or other party"
+                      value={form.counterpartyName}
+                      onChange={(e) =>
+                        setForm((previous) => ({
+                          ...previous,
+                          counterpartyName: e.target.value,
+                        }))
+                      }
+                    />
+                  </div>
+
+                  <div className="payment-form-field payment-form-full">
+                    <label htmlFor="payment-reference">
+                      Reference
+                    </label>
+
+                    <input
+                      id="payment-reference"
+                      type="text"
+                      placeholder="Transaction reference or document number"
+                      value={form.reference}
+                      onChange={(e) =>
+                        setForm((previous) => ({
+                          ...previous,
+                          reference: e.target.value,
+                        }))
+                      }
+                    />
+                  </div>
+
+                  <div className="payment-form-field payment-form-full">
+                    <label htmlFor="payment-notes">
+                      Notes
+                    </label>
+
+                    <textarea
+                      id="payment-notes"
+                      rows={3}
+                      placeholder="Additional transaction details..."
+                      value={form.notes}
+                      onChange={(e) =>
+                        setForm((previous) => ({
+                          ...previous,
+                          notes: e.target.value,
+                        }))
+                      }
+                    />
+                  </div>
+
+                </div>
+
+                <div className="payment-create-info">
+                  This transaction will be created as Pending.
+                  Accounting journal posting happens when the payment
+                  is completed.
+                </div>
+
+              </div>
+
+              <div className="payment-modal-footer payment-create-footer">
+                <button
+                  type="button"
+                  onClick={() => setShowCreateModal(false)}
+                  disabled={creatingPayment}
+                >
+                  Cancel
+                </button>
+
+                <button
+                  type="submit"
+                  className="payment-submit-button"
+                  disabled={
+                    creatingPayment ||
+                    availableAccounts.length === 0
+                  }
+                >
+                  {creatingPayment ? "Creating..." : "Create Payment"}
+                </button>
+              </div>
+            </form>
+
+          </div>
+        </div>
+      )}
+
       {/* ==================== PAYMENT DETAILS MODAL ==================== */}
 
       {showViewModal && selectedPayment && (
@@ -433,8 +962,6 @@ function FinancePayments() {
           }}
         >
           <div className="payment-modal">
-
-            {/* HEADER */}
 
             <div className="payment-modal-header">
               <div>
@@ -454,8 +981,6 @@ function FinancePayments() {
                 <X size={18} />
               </button>
             </div>
-
-            {/* BODY */}
 
             <div className="payment-modal-body">
 
@@ -534,8 +1059,6 @@ function FinancePayments() {
 
               </div>
 
-              {/* ACCOUNT */}
-
               <div className="payment-detail-section">
                 <h3>Payment Account</h3>
 
@@ -545,8 +1068,6 @@ function FinancePayments() {
                   {selectedPayment.account.name}
                 </p>
               </div>
-
-              {/* JOURNAL */}
 
               <div className="payment-detail-section">
                 <h3>Accounting Journal</h3>
@@ -568,16 +1089,12 @@ function FinancePayments() {
                 )}
               </div>
 
-              {/* NOTES */}
-
               <div className="payment-detail-section">
                 <h3>Notes</h3>
                 <p>{selectedPayment.notes || "No notes available."}</p>
               </div>
 
             </div>
-
-            {/* FOOTER */}
 
             <div className="payment-modal-footer">
               <button

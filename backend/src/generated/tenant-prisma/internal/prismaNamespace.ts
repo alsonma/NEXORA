@@ -435,7 +435,8 @@ export const ModelName = {
   FinanceJournalLine: 'FinanceJournalLine',
   FinanceTaxCode: 'FinanceTaxCode',
   FinancePayment: 'FinancePayment',
-  PayrollAccountMapping: 'PayrollAccountMapping'
+  PayrollAccountMapping: 'PayrollAccountMapping',
+  FinancePaymentMapping: 'FinancePaymentMapping'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -451,7 +452,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "employee" | "employeeSequence" | "employeeDocument" | "branch" | "department" | "designation" | "attendancePolicy" | "attendance" | "attendanceBreak" | "payrollSalaryStructure" | "payrollRun" | "payrollItem" | "leaveType" | "leaveBalance" | "leaveRequest" | "jobOpening" | "candidate" | "jobApplication" | "interview" | "jobOffer" | "employeeOnboardingTask" | "performanceReview" | "trainingCourse" | "trainingEnrollment" | "rAGDocument" | "rAGDocumentVersion" | "rAGDocumentChunk" | "rAGEmbedding" | "rAGAccessPolicy" | "rAGIngestionJob" | "rAGQueryLog" | "financeSettings" | "financeAccount" | "financeFiscalYear" | "financeJournalEntry" | "financeJournalLine" | "financeTaxCode" | "financePayment" | "payrollAccountMapping"
+    modelProps: "employee" | "employeeSequence" | "employeeDocument" | "branch" | "department" | "designation" | "attendancePolicy" | "attendance" | "attendanceBreak" | "payrollSalaryStructure" | "payrollRun" | "payrollItem" | "leaveType" | "leaveBalance" | "leaveRequest" | "jobOpening" | "candidate" | "jobApplication" | "interview" | "jobOffer" | "employeeOnboardingTask" | "performanceReview" | "trainingCourse" | "trainingEnrollment" | "rAGDocument" | "rAGDocumentVersion" | "rAGDocumentChunk" | "rAGEmbedding" | "rAGAccessPolicy" | "rAGIngestionJob" | "rAGQueryLog" | "financeSettings" | "financeAccount" | "financeFiscalYear" | "financeJournalEntry" | "financeJournalLine" | "financeTaxCode" | "financePayment" | "payrollAccountMapping" | "financePaymentMapping"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3341,6 +3342,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    FinancePaymentMapping: {
+      payload: Prisma.$FinancePaymentMappingPayload<ExtArgs>
+      fields: Prisma.FinancePaymentMappingFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FinancePaymentMappingFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancePaymentMappingPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FinancePaymentMappingFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancePaymentMappingPayload>
+        }
+        findFirst: {
+          args: Prisma.FinancePaymentMappingFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancePaymentMappingPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FinancePaymentMappingFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancePaymentMappingPayload>
+        }
+        findMany: {
+          args: Prisma.FinancePaymentMappingFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancePaymentMappingPayload>[]
+        }
+        create: {
+          args: Prisma.FinancePaymentMappingCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancePaymentMappingPayload>
+        }
+        createMany: {
+          args: Prisma.FinancePaymentMappingCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FinancePaymentMappingCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancePaymentMappingPayload>[]
+        }
+        delete: {
+          args: Prisma.FinancePaymentMappingDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancePaymentMappingPayload>
+        }
+        update: {
+          args: Prisma.FinancePaymentMappingUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancePaymentMappingPayload>
+        }
+        deleteMany: {
+          args: Prisma.FinancePaymentMappingDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FinancePaymentMappingUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FinancePaymentMappingUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancePaymentMappingPayload>[]
+        }
+        upsert: {
+          args: Prisma.FinancePaymentMappingUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinancePaymentMappingPayload>
+        }
+        aggregate: {
+          args: Prisma.FinancePaymentMappingAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFinancePaymentMapping>
+        }
+        groupBy: {
+          args: Prisma.FinancePaymentMappingGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FinancePaymentMappingGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FinancePaymentMappingCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FinancePaymentMappingCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -4083,6 +4158,21 @@ export const PayrollAccountMappingScalarFieldEnum = {
 } as const
 
 export type PayrollAccountMappingScalarFieldEnum = (typeof PayrollAccountMappingScalarFieldEnum)[keyof typeof PayrollAccountMappingScalarFieldEnum]
+
+
+export const FinancePaymentMappingScalarFieldEnum = {
+  key: 'key',
+  cashAccountId: 'cashAccountId',
+  bankTransferAccountId: 'bankTransferAccountId',
+  upiAccountId: 'upiAccountId',
+  chequeAccountId: 'chequeAccountId',
+  cardAccountId: 'cardAccountId',
+  otherAccountId: 'otherAccountId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FinancePaymentMappingScalarFieldEnum = (typeof FinancePaymentMappingScalarFieldEnum)[keyof typeof FinancePaymentMappingScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -4930,6 +5020,7 @@ export type GlobalOmitConfig = {
   financeTaxCode?: Prisma.FinanceTaxCodeOmit
   financePayment?: Prisma.FinancePaymentOmit
   payrollAccountMapping?: Prisma.PayrollAccountMappingOmit
+  financePaymentMapping?: Prisma.FinancePaymentMappingOmit
 }
 
 /* Types for Logging */

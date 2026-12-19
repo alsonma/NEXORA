@@ -6,7 +6,6 @@ import {
   BookOpen,
   CalendarDays,
   CreditCard,
-  Settings,
   Link2,
   LogOut,
   X,
@@ -50,15 +49,20 @@ const navigationItems = [
     icon: CreditCard,
   },
   {
+    label: "Payment Mapping",
+    path: "/finance/payment-mapping",
+    icon: Link2,
+  },
+  {
     label: "Payroll Mapping",
     path: "/finance/payroll-mapping",
     icon: Link2,
   },
   {
-  label: "Trial Balance",
-  path: "/finance/reports/trial-balance",
-  icon: FileBarChart,
-},
+    label: "Trial Balance",
+    path: "/finance/reports/trial-balance",
+    icon: FileBarChart,
+  },
 ];
 
 function FinanceSidebar({

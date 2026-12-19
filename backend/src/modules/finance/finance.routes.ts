@@ -53,6 +53,11 @@ import {
 } from "./finance-payment.controller.js";
 
 import {
+  getFinancePaymentMappingController,
+  saveFinancePaymentMappingController
+} from "./finance-payment-mapping.controller.js";
+
+import {
   getFinanceDashboardController
 } from "./finance-dashboard.controller.js";
 
@@ -191,6 +196,19 @@ router.patch(
   updateFinanceTaxController
 );
 
+// Payment Mapping
+router.get(
+  "/payment-mapping",
+  authorizePermissions("FINANCE:PAYMENT:READ"),
+  getFinancePaymentMappingController
+);
+
+router.put(
+  "/payment-mapping",
+  authorizePermissions("FINANCE:PAYMENT:UPDATE"),
+  saveFinancePaymentMappingController
+);
+
 // Payment Management
 router.get(
   "/payments",
@@ -228,6 +246,7 @@ router.post(
   failFinancePaymentController
 );
 
+// Finance Dashboard
 router.get(
   "/dashboard",
   authorizePermissions(

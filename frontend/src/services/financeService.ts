@@ -498,6 +498,66 @@ export const failFinancePayment = async (
   return response.data.data;
 };
 
+
+// ==================== PAYMENT MAPPING ====================
+
+export interface FinancePaymentMapping {
+  cashAccountId: string;
+  bankTransferAccountId: string;
+  upiAccountId: string;
+  chequeAccountId: string;
+  cardAccountId: string;
+  otherAccountId: string;
+
+  cashAccount: FinanceAccount;
+  bankTransferAccount: FinanceAccount;
+  upiAccount: FinanceAccount;
+  chequeAccount: FinanceAccount;
+  cardAccount: FinanceAccount;
+  otherAccount: FinanceAccount;
+}
+
+export type FinancePaymentMappingInput = Pick<
+  FinancePaymentMapping,
+  | "cashAccountId"
+  | "bankTransferAccountId"
+  | "upiAccountId"
+  | "chequeAccountId"
+  | "cardAccountId"
+  | "otherAccountId"
+>;
+
+interface FinancePaymentMappingResponse {
+  success: boolean;
+  message: string;
+  data: FinancePaymentMapping | null;
+}
+
+export const getFinancePaymentMapping =
+  async (): Promise<FinancePaymentMapping | null> => {
+    const response = await api.get<FinancePaymentMappingResponse>(
+      "/finance/payment-mapping"
+    );
+
+    return response.data.data;
+  };
+
+export const saveFinancePaymentMapping = async (
+  input: FinancePaymentMappingInput
+): Promise<FinancePaymentMapping> => {
+  const response = await api.put<FinancePaymentMappingResponse>(
+    "/finance/payment-mapping",
+    input
+  );
+
+  if (!response.data.data) {
+    throw new Error("Payment mapping was not returned by the server.");
+  }
+
+  return response.data.data;
+};
+
+
 // ==================== FINANCE REPORTS ====================
 
 export interface FinanceTrialBalanceAccount {

@@ -89,7 +89,8 @@ export const ModelName = {
   FinanceJournalLine: 'FinanceJournalLine',
   FinanceTaxCode: 'FinanceTaxCode',
   FinancePayment: 'FinancePayment',
-  PayrollAccountMapping: 'PayrollAccountMapping'
+  PayrollAccountMapping: 'PayrollAccountMapping',
+  FinancePaymentMapping: 'FinancePaymentMapping'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -811,6 +812,21 @@ export const PayrollAccountMappingScalarFieldEnum = {
 } as const
 
 export type PayrollAccountMappingScalarFieldEnum = (typeof PayrollAccountMappingScalarFieldEnum)[keyof typeof PayrollAccountMappingScalarFieldEnum]
+
+
+export const FinancePaymentMappingScalarFieldEnum = {
+  key: 'key',
+  cashAccountId: 'cashAccountId',
+  bankTransferAccountId: 'bankTransferAccountId',
+  upiAccountId: 'upiAccountId',
+  chequeAccountId: 'chequeAccountId',
+  cardAccountId: 'cardAccountId',
+  otherAccountId: 'otherAccountId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FinancePaymentMappingScalarFieldEnum = (typeof FinancePaymentMappingScalarFieldEnum)[keyof typeof FinancePaymentMappingScalarFieldEnum]
 
 
 export const SortOrder = {
