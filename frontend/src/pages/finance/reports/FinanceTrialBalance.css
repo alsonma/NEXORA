@@ -1,0 +1,549 @@
+
+/* ==========================================
+   FINANCE TRIAL BALANCE - LIGHT ERP THEME
+========================================== */
+
+.finance-trial-balance {
+  width: 100%;
+  min-height: 100%;
+  padding: 26px;
+  box-sizing: border-box;
+  background: #f5f7fb;
+  color: #1e293b;
+  font-family: inherit;
+}
+
+/* HEADER */
+
+.trial-balance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.trial-balance-header h1 {
+  margin: 0;
+  color: #172033;
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.trial-balance-header p {
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* HEADER ACTIONS */
+
+.trial-balance-refresh-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 17px;
+  border: 1px solid #1d4ed8;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.trial-balance-refresh-button:hover {
+  background: #1d4ed8;
+  border-color: #1e40af;
+}
+
+.trial-balance-refresh-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.trial-balance-spinning {
+  animation: trial-balance-spin 1s linear infinite;
+}
+
+@keyframes trial-balance-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* DATE AND CURRENCY TOOLBAR */
+
+.trial-balance-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  margin-bottom: 22px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+}
+
+.trial-balance-date-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.trial-balance-date-filter input {
+  min-height: 38px;
+  padding: 0 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  outline: none;
+  background: #ffffff;
+  color: #172033;
+  font-size: 13px;
+  color-scheme: light;
+}
+
+.trial-balance-date-filter input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.trial-balance-currency {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 650;
+  padding: 9px 13px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 7px;
+}
+
+/* ERROR */
+
+.trial-balance-error {
+  padding: 13px 16px;
+  margin-bottom: 18px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+/* SUMMARY CARDS */
+
+.trial-balance-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 22px;
+}
+
+.trial-balance-summary-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.035);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trial-balance-summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.07);
+}
+
+.trial-balance-summary-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+}
+
+.trial-balance-summary-icon.debit-icon {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.trial-balance-summary-icon.credit-icon {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.trial-balance-summary-icon.difference-icon {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.trial-balance-summary-icon.status-icon {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.trial-balance-summary-card > div:last-child {
+  min-width: 0;
+}
+
+.trial-balance-summary-label {
+  margin-bottom: 8px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.45px;
+  text-transform: uppercase;
+}
+
+.trial-balance-summary-value {
+  color: #172033;
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.trial-balance-summary-value.success {
+  color: #15803d;
+}
+
+.trial-balance-summary-value.danger {
+  color: #b91c1c;
+}
+
+/* BALANCE STATUS BANNER */
+
+.trial-balance-status-banner {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 15px 18px;
+  margin-bottom: 22px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.trial-balance-status-banner.success {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #166534;
+}
+
+.trial-balance-status-banner.warning {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+/* TABLE TOOLBAR */
+
+.trial-balance-table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.trial-balance-search {
+  position: relative;
+  width: 100%;
+  max-width: 370px;
+}
+
+.trial-balance-search svg {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  width: 17px;
+  height: 17px;
+  color: #64748b;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.trial-balance-search input {
+  width: 100%;
+  height: 42px;
+  padding: 0 13px 0 40px;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #172033;
+  font-size: 13px;
+}
+
+.trial-balance-search input::placeholder {
+  color: #94a3b8;
+}
+
+.trial-balance-search input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.trial-balance-table-toolbar select {
+  min-width: 175px;
+  height: 42px;
+  padding: 0 34px 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.trial-balance-table-toolbar select:focus {
+  border-color: #2563eb;
+}
+
+.trial-balance-table-toolbar select option {
+  background: #ffffff;
+  color: #172033;
+}
+
+/* TABLE CONTAINER */
+
+.trial-balance-table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.035);
+}
+
+/* TABLE */
+
+.trial-balance-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.trial-balance-table thead th {
+  padding: 15px 16px;
+  background: #f1f5f9;
+  border-bottom: 1px solid #dbe3ed;
+  color: #334155;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.45px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.trial-balance-table tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #edf0f5;
+  color: #334155;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.trial-balance-table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.trial-balance-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.trial-balance-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ACCOUNT DETAILS */
+
+.trial-balance-account-code {
+  color: #1d4ed8 !important;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.trial-balance-account-name {
+  color: #172033 !important;
+  font-weight: 650;
+}
+
+.trial-balance-amount {
+  text-align: right;
+  color: #334155 !important;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.trial-balance-debit {
+  color: #1d4ed8 !important;
+  font-weight: 600;
+}
+
+.trial-balance-credit {
+  color: #6d28d9 !important;
+  font-weight: 600;
+}
+
+/* ACCOUNT TYPE BADGES */
+
+.trial-balance-type {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.trial-balance-type-asset {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.trial-balance-type-liability {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.trial-balance-type-equity {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.trial-balance-type-income {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.trial-balance-type-expense {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* TABLE FOOTER / TOTALS */
+
+.trial-balance-table tfoot td {
+  padding: 16px;
+  background: #f1f5f9;
+  border-top: 2px solid #cbd5e1;
+  color: #172033;
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.trial-balance-table tfoot .trial-balance-amount {
+  color: #172033 !important;
+  font-weight: 750;
+}
+
+/* EMPTY STATE */
+
+.trial-balance-empty {
+  padding: 45px 20px !important;
+  color: #64748b !important;
+  text-align: center;
+  font-size: 14px !important;
+}
+
+/* FOOTER */
+
+.trial-balance-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 3px;
+  color: #64748b;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .trial-balance-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .finance-trial-balance {
+    padding: 18px 14px;
+  }
+
+  .trial-balance-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .trial-balance-header h1 {
+    font-size: 23px;
+  }
+
+  .trial-balance-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .trial-balance-table-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .trial-balance-search {
+    max-width: 100%;
+  }
+
+  .trial-balance-table-toolbar select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .trial-balance-summary-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .trial-balance-summary-card {
+    padding: 16px;
+  }
+
+  .trial-balance-summary-value {
+    font-size: 19px;
+  }
+
+  .trial-balance-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

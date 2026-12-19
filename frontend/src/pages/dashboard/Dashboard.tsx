@@ -412,10 +412,10 @@ function Dashboard() {
 
                         <div>
                             <div className="breadcrumb">
-                                Workspace / Overview
+                                NEXORA / HR
                             </div>
 
-                            <h2>Dashboard</h2>
+                            <h2>HR Dashboard</h2>
                         </div>
 
                     </div>
@@ -468,10 +468,10 @@ function Dashboard() {
 
                         <div>
                             <span className="welcome-label">
-                                OVERVIEW
+                               HR OVERVIEW
                             </span>
 
-                            <h1>Welcome to NEXORA 👋</h1>
+                            <h1>HR Dashboard</h1>
 
                             <p>
                                 Here's what's happening in your organization today.

@@ -13,7 +13,7 @@ const pageTitles: Record<string, string> = {
   "/finance/fiscal-years": "Fiscal Years",
   "/finance/payments": "Payments",
   "/finance/payroll-mapping": "Payroll Mapping",
-  "/finance/settings": "Finance Settings",
+ 
 };
 
 function FinanceHeader({

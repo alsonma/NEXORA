@@ -497,3 +497,52 @@ export const failFinancePayment = async (
 
   return response.data.data;
 };
+
+// ==================== FINANCE REPORTS ====================
+
+export interface FinanceTrialBalanceAccount {
+  accountId: string;
+  accountCode: string;
+  accountName: string;
+  accountType: FinanceAccountType;
+  accountCategory: FinanceAccountCategory;
+  accountStatus: FinanceAccountStatus;
+  totalDebit: number;
+  totalCredit: number;
+  closingDebit: number;
+  closingCredit: number;
+}
+
+export interface FinanceTrialBalanceData {
+  asOfDate: string;
+  currency: {
+    code: string;
+    symbol: string;
+  };
+  accounts: FinanceTrialBalanceAccount[];
+  totals: {
+    debit: number;
+    credit: number;
+    difference: number;
+    isBalanced: boolean;
+  };
+}
+
+interface FinanceTrialBalanceResponse {
+  success: boolean;
+  message: string;
+  data: FinanceTrialBalanceData;
+}
+
+export const getFinanceTrialBalance = async (
+  asOfDate: string
+): Promise<FinanceTrialBalanceData> => {
+  const response = await api.get<FinanceTrialBalanceResponse>(
+    "/finance/reports/trial-balance",
+    {
+      params: { asOfDate }
+    }
+  );
+
+  return response.data.data;
+};

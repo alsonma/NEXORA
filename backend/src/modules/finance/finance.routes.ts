@@ -56,6 +56,10 @@ import {
   getFinanceDashboardController
 } from "./finance-dashboard.controller.js";
 
+import {
+  getFinanceTrialBalanceController
+} from "./finance-trial-balance.controller.js";
+
 const router = Router();
 
 router.use(authenticate);
@@ -231,6 +235,16 @@ router.get(
     "FINANCE:JOURNAL:READ"
   ),
   getFinanceDashboardController
+);
+
+// Finance Reports - Trial Balance
+router.get(
+  "/reports/trial-balance",
+  authorizePermissions(
+    "FINANCE:ACCOUNT:READ",
+    "FINANCE:JOURNAL:READ"
+  ),
+  getFinanceTrialBalanceController
 );
 
 export default router;

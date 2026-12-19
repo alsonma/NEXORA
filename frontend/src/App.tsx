@@ -49,6 +49,7 @@ import FinanceJournals from "./pages/finance/journals/FinanceJournals";
 import FinanceFiscalYears from "./pages/finance/fiscal-years/FinanceFiscalYears";
 import PayrollAccountMappingPage from "./pages/payroll/PayrollAccountMapping";
 import FinancePayments from "./pages/finance/payments/FinancePayments";
+import FinanceTrialBalance from "./pages/finance/reports/FinanceTrialBalance";
 
 import { PermissionProvider } from "./context/PermissionContext";
 
@@ -457,18 +458,22 @@ function App() {
           <Route path="journals" element={<FinanceJournals />} />
           <Route index element={<FinanceDashboard />} />
           <Route path="accounts" element={<FinanceAccounts />} />
-          {/* Journal Entries route will be added next */}
+          <Route
+            path="reports/trial-balance"
+            element={<FinanceTrialBalance />}
+          />
         </Route>
+        {/* Journal Entries route will be added next */}
 
-        {/* FALLBACK */}
+      {/* FALLBACK */}
 
-        <Route
-          path="*"
-          element={<Navigate to="/" replace />}
-        />
+      <Route
+        path="*"
+        element={<Navigate to="/" replace />}
+      />
 
-      </Routes>
-    </BrowserRouter>
+    </Routes>
+    </BrowserRouter >
   );
 }
 

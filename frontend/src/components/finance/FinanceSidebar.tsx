@@ -10,6 +10,7 @@ import {
   Link2,
   LogOut,
   X,
+  FileBarChart,
 } from "lucide-react";
 
 import logoname from "../../assets/financelogoname.png";
@@ -54,10 +55,10 @@ const navigationItems = [
     icon: Link2,
   },
   {
-    label: "Finance Settings",
-    path: "/finance/settings",
-    icon: Settings,
-  },
+  label: "Trial Balance",
+  path: "/finance/reports/trial-balance",
+  icon: FileBarChart,
+},
 ];
 
 function FinanceSidebar({
